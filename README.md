@@ -22,4 +22,4 @@ I love my BFO-9000 but wish it had more stuff. This is an independent custom spl
 - (104x) [Durock MX Hotswap Sockets](https://www.amazon.com/dp/B0B4W9YMGM)
 - (108x) `1N4148W` SOD-123 Diodes (DigiKey `1655-1N4148WCT-ND`)
 - [SK6812 MINI-E (3228 SMD, 5V) Per-Key RGB LEDs](https://www.amazon.com/dp/B0D62PYX62)
-- [WS2812B 5V RGB LED Underglow Strip](https://www.amazon.com/dp/B01CDTED80)[cite: 10, 11]
+- [WS2812B 5V RGB LED Underglow Strip](https://www.amazon.com/dp/B01CDTED80)
