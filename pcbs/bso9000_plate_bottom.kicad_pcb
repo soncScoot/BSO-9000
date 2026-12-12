@@ -6,7 +6,7 @@
 		(thickness 1.6)
 		(legacy_teardrops no)
 	)
-	(paper "A3")
+	(paper "USLetter")
 	(title_block
 		(title "bso9000_plate_bottom")
 		(date "2026-12-12")
@@ -90,9 +90,9 @@
 		)
 	)
 	(gr_arc
-		(start 84.2 -14.7)
-		(mid 84.448959 -15.301041)
-		(end 85.05 -15.55)
+		(start 43.5 40.925)
+		(mid 43.748959 40.323959)
+		(end 44.35 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -101,8 +101,8 @@
 		(uuid "2f717c87-36b0-453d-856a-3b5db8d7ce6e")
 	)
 	(gr_line
-		(start 84.2 111.45)
-		(end 84.2 -14.7)
+		(start 43.5 167.075)
+		(end 43.5 40.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -111,8 +111,8 @@
 		(uuid "06ba1381-b814-4c76-aa44-e1862aedd379")
 	)
 	(gr_line
-		(start 85.05 -15.55)
-		(end 104.375 -15.55)
+		(start 44.35 40.075)
+		(end 63.675 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -121,9 +121,9 @@
 		(uuid "7f3381f4-0600-4452-992e-50ff0071b2b5")
 	)
 	(gr_arc
-		(start 85.05 112.3)
-		(mid 84.448959 112.051041)
-		(end 84.2 111.45)
+		(start 44.35 167.925)
+		(mid 43.748959 167.676041)
+		(end 43.5 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -132,8 +132,8 @@
 		(uuid "714b99ba-6a17-4814-a76f-429ccfa02df6")
 	)
 	(gr_circle
-		(center 86.9 -12.85)
-		(end 88 -12.85)
+		(center 46.2 42.775)
+		(end 47.3 42.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -143,8 +143,8 @@
 		(uuid "06ce47c2-151f-47ac-ba94-c388aa64b098")
 	)
 	(gr_circle
-		(center 86.9 109.6)
-		(end 88 109.6)
+		(center 46.2 165.225)
+		(end 47.3 165.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -154,9 +154,9 @@
 		(uuid "3e9c8f08-2983-46ed-aabf-31227607a6ed")
 	)
 	(gr_arc
-		(start 105.225 -16.7)
-		(mid 105.473959 -17.301041)
-		(end 106.075 -17.55)
+		(start 64.525 38.925)
+		(mid 64.773959 38.323959)
+		(end 65.375 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -165,9 +165,9 @@
 		(uuid "8049765f-95ec-40b3-ab89-0e691c6b46a5")
 	)
 	(gr_arc
-		(start 105.225 -16.4)
-		(mid 104.976041 -15.798959)
-		(end 104.375 -15.55)
+		(start 64.525 39.225)
+		(mid 64.276041 39.826041)
+		(end 63.675 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -176,8 +176,8 @@
 		(uuid "551f541b-d4f0-4ec1-8e18-b2640111c990")
 	)
 	(gr_line
-		(start 105.225 -16.4)
-		(end 105.225 -16.7)
+		(start 64.525 39.225)
+		(end 64.525 38.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -186,8 +186,8 @@
 		(uuid "e618c714-0666-4596-ab6c-b607dbb4a3a9")
 	)
 	(gr_line
-		(start 106.075 -17.55)
-		(end 132.025 -17.55)
+		(start 65.375 38.075)
+		(end 91.325 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -196,8 +196,8 @@
 		(uuid "f3bf2bef-cb79-4fd8-bfa6-c5357a9c853c")
 	)
 	(gr_line
-		(start 112.975 112.3)
-		(end 85.05 112.3)
+		(start 72.275 167.925)
+		(end 44.35 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -206,8 +206,8 @@
 		(uuid "4a688690-95a3-4dab-8dcd-2b5cb1efb22a")
 	)
 	(gr_line
-		(start 113.825 111.15)
-		(end 113.825 111.45)
+		(start 73.125 166.775)
+		(end 73.125 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -216,9 +216,9 @@
 		(uuid "48953e45-f30f-47f2-bc79-84806645d167")
 	)
 	(gr_arc
-		(start 113.825 111.15)
-		(mid 114.073959 110.548959)
-		(end 114.675 110.3)
+		(start 73.125 166.775)
+		(mid 73.373959 166.173959)
+		(end 73.975 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -227,9 +227,9 @@
 		(uuid "e0fef7ae-3d61-4ffc-81e2-d4625574b53c")
 	)
 	(gr_arc
-		(start 113.825 111.45)
-		(mid 113.576041 112.051041)
-		(end 112.975 112.3)
+		(start 73.125 167.075)
+		(mid 72.876041 167.676041)
+		(end 72.275 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -238,8 +238,8 @@
 		(uuid "1356a688-f4d5-49f2-a07f-d35ce5d0431e")
 	)
 	(gr_line
-		(start 123.425 110.3)
-		(end 114.675 110.3)
+		(start 82.725 165.925)
+		(end 73.975 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -248,9 +248,9 @@
 		(uuid "05ee4cb9-0533-4c27-afb9-ddc0db520dab")
 	)
 	(gr_arc
-		(start 123.425 110.3)
-		(mid 124.026041 110.548959)
-		(end 124.275 111.15)
+		(start 82.725 165.925)
+		(mid 83.326041 166.173959)
+		(end 83.575 166.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -259,8 +259,8 @@
 		(uuid "4754cf9b-3b0c-4909-9478-243ee74b1eae")
 	)
 	(gr_line
-		(start 124.275 111.45)
-		(end 124.275 111.15)
+		(start 83.575 167.075)
+		(end 83.575 166.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -269,9 +269,9 @@
 		(uuid "11604756-4ec9-49fa-bb3b-775083ce0082")
 	)
 	(gr_arc
-		(start 125.125 112.3)
-		(mid 124.523959 112.051041)
-		(end 124.275 111.45)
+		(start 84.425 167.925)
+		(mid 83.823959 167.676041)
+		(end 83.575 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -280,9 +280,9 @@
 		(uuid "37b52a05-ed82-4189-b5ad-28384ebacec1")
 	)
 	(gr_arc
-		(start 132.025 -17.55)
-		(mid 132.626041 -17.301041)
-		(end 132.875 -16.7)
+		(start 91.325 38.075)
+		(mid 91.926041 38.323959)
+		(end 92.175 38.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -291,8 +291,8 @@
 		(uuid "ac14c3c4-ae0c-4943-ae77-f465b154371f")
 	)
 	(gr_line
-		(start 132.875 -16.7)
-		(end 132.875 -16.4)
+		(start 92.175 38.925)
+		(end 92.175 39.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -301,9 +301,9 @@
 		(uuid "5a2f8780-856e-4ce8-8d06-1b3ed96c37c5")
 	)
 	(gr_arc
-		(start 133.725 -15.55)
-		(mid 133.123959 -15.798959)
-		(end 132.875 -16.4)
+		(start 93.025 40.075)
+		(mid 92.423959 39.826041)
+		(end 92.175 39.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -312,8 +312,8 @@
 		(uuid "073bec86-875b-4abc-bf94-7e0bc7a7230a")
 	)
 	(gr_line
-		(start 133.725 -15.55)
-		(end 161.525 -15.55)
+		(start 93.025 40.075)
+		(end 120.825 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -322,9 +322,9 @@
 		(uuid "bfc1bf4c-c32e-48ec-8e9b-017e735dd448")
 	)
 	(gr_arc
-		(start 162.375 -16.7)
-		(mid 162.623959 -17.301041)
-		(end 163.225 -17.55)
+		(start 121.675 38.925)
+		(mid 121.923959 38.323959)
+		(end 122.525 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -333,9 +333,9 @@
 		(uuid "371f6ca0-7b33-4519-938d-a779a11bdf02")
 	)
 	(gr_arc
-		(start 162.375 -16.4)
-		(mid 162.126041 -15.798959)
-		(end 161.525 -15.55)
+		(start 121.675 39.225)
+		(mid 121.426041 39.826041)
+		(end 120.825 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -344,8 +344,8 @@
 		(uuid "5db7bbc8-a380-4a63-803e-871196ce0ae1")
 	)
 	(gr_line
-		(start 162.375 -16.4)
-		(end 162.375 -16.7)
+		(start 121.675 39.225)
+		(end 121.675 38.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -354,8 +354,8 @@
 		(uuid "79506121-9932-40a3-b170-8b6b92275d34")
 	)
 	(gr_line
-		(start 163.225 -17.55)
-		(end 180.575 -17.55)
+		(start 122.525 38.075)
+		(end 139.875 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -364,8 +364,8 @@
 		(uuid "6f103d5f-8711-4457-87d4-838260120883")
 	)
 	(gr_line
-		(start 170.125 112.3)
-		(end 125.125 112.3)
+		(start 129.425 167.925)
+		(end 84.425 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -374,8 +374,8 @@
 		(uuid "42c1bee3-2d53-4f5e-9fbb-1761608bc9fa")
 	)
 	(gr_line
-		(start 170.975 111.15)
-		(end 170.975 111.45)
+		(start 130.275 166.775)
+		(end 130.275 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -384,9 +384,9 @@
 		(uuid "c12fff15-81c9-47bd-b037-6b34dfc8e4de")
 	)
 	(gr_arc
-		(start 170.975 111.15)
-		(mid 171.223959 110.548959)
-		(end 171.825 110.3)
+		(start 130.275 166.775)
+		(mid 130.523959 166.173959)
+		(end 131.125 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -395,9 +395,9 @@
 		(uuid "313f5916-13a0-4b67-a009-401e7311ee8d")
 	)
 	(gr_arc
-		(start 170.975 111.45)
-		(mid 170.726041 112.051041)
-		(end 170.125 112.3)
+		(start 130.275 167.075)
+		(mid 130.026041 167.676041)
+		(end 129.425 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -406,8 +406,8 @@
 		(uuid "023234e0-f54a-4c28-9841-3c3243bd4963")
 	)
 	(gr_circle
-		(center 174.7 -14.85)
-		(end 175.8 -14.85)
+		(center 134 40.775)
+		(end 135.1 40.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -417,8 +417,8 @@
 		(uuid "1d3e5e9a-8fda-48ae-a6c8-e4d377cdc19f")
 	)
 	(gr_circle
-		(center 177.7 107.6)
-		(end 178.8 107.6)
+		(center 137 163.225)
+		(end 138.1 163.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -428,9 +428,9 @@
 		(uuid "5bb1035e-b94a-4f36-8ddc-0fdf56eda8eb")
 	)
 	(gr_arc
-		(start 181.425 -19.7)
-		(mid 181.673959 -20.301041)
-		(end 182.275 -20.55)
+		(start 140.725 35.925)
+		(mid 140.973959 35.323959)
+		(end 141.575 35.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -439,9 +439,9 @@
 		(uuid "a81be9a8-02b8-48c6-b884-b5800d7ccb44")
 	)
 	(gr_arc
-		(start 181.425 -18.4)
-		(mid 181.176041 -17.798959)
-		(end 180.575 -17.55)
+		(start 140.725 37.225)
+		(mid 140.476041 37.826041)
+		(end 139.875 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -450,8 +450,8 @@
 		(uuid "27df1837-6fec-4af5-b36d-ab48e66bfc09")
 	)
 	(gr_line
-		(start 181.425 -18.4)
-		(end 181.425 -19.7)
+		(start 140.725 37.225)
+		(end 140.725 35.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -460,8 +460,8 @@
 		(uuid "7b9f67e0-e515-4db2-aebc-a058848941f2")
 	)
 	(gr_line
-		(start 182.275 -20.55)
-		(end 189.65 -20.55)
+		(start 141.575 35.075)
+		(end 148.95 35.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -470,8 +470,8 @@
 		(uuid "094c86d1-56df-4744-b122-4d286f71d022")
 	)
 	(gr_line
-		(start 189.175 110.3)
-		(end 171.825 110.3)
+		(start 148.475 165.925)
+		(end 131.125 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -480,8 +480,8 @@
 		(uuid "8212ab71-5a3b-4ffe-a125-9a89b5dede16")
 	)
 	(gr_line
-		(start 190.025 108.15)
-		(end 190.025 109.45)
+		(start 149.325 163.775)
+		(end 149.325 165.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -490,9 +490,9 @@
 		(uuid "e75f3c20-7b05-4172-b7ca-9d118029c02a")
 	)
 	(gr_arc
-		(start 190.025 108.15)
-		(mid 190.273959 107.548959)
-		(end 190.875 107.3)
+		(start 149.325 163.775)
+		(mid 149.573959 163.173959)
+		(end 150.175 162.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -501,9 +501,9 @@
 		(uuid "08a04a89-85a7-4760-979f-4a8aaca1e266")
 	)
 	(gr_arc
-		(start 190.025 109.45)
-		(mid 189.776041 110.051041)
-		(end 189.175 110.3)
+		(start 149.325 165.075)
+		(mid 149.076041 165.676041)
+		(end 148.475 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -512,8 +512,8 @@
 		(uuid "2e0bb1ea-2cdb-4052-ab0e-cc234f9e7af1")
 	)
 	(gr_line
-		(start 190.5 -23.2)
-		(end 190.5 -21.4)
+		(start 149.8 32.425)
+		(end 149.8 34.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -522,9 +522,9 @@
 		(uuid "818e91ad-2bd9-4c6a-bbb7-0a7ee4153c66")
 	)
 	(gr_arc
-		(start 190.5 -23.2)
-		(mid 190.748959 -23.801041)
-		(end 191.35 -24.05)
+		(start 149.8 32.425)
+		(mid 150.048959 31.823959)
+		(end 150.65 31.575)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -533,9 +533,9 @@
 		(uuid "e799b5d2-52bb-485a-945f-615c9a86d6d2")
 	)
 	(gr_arc
-		(start 190.5 -21.4)
-		(mid 190.251041 -20.798959)
-		(end 189.65 -20.55)
+		(start 149.8 34.225)
+		(mid 149.551041 34.826041)
+		(end 148.95 35.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -544,8 +544,8 @@
 		(uuid "d828d11f-1265-40fd-a754-49388c868b4c")
 	)
 	(gr_line
-		(start 218.675 107.3)
-		(end 190.875 107.3)
+		(start 177.975 162.925)
+		(end 150.175 162.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -554,9 +554,9 @@
 		(uuid "fb027b33-149d-47ee-9a0d-5adfa5512d50")
 	)
 	(gr_arc
-		(start 218.675 107.3)
-		(mid 219.276041 107.548959)
-		(end 219.525 108.15)
+		(start 177.975 162.925)
+		(mid 178.576041 163.173959)
+		(end 178.825 163.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -565,8 +565,8 @@
 		(uuid "96fa0d03-091b-4fb2-93aa-4e2bf8314fea")
 	)
 	(gr_line
-		(start 219.525 109.45)
-		(end 219.525 108.15)
+		(start 178.825 165.075)
+		(end 178.825 163.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -575,9 +575,9 @@
 		(uuid "5641dce8-b503-44c9-adcd-f6880d48dc93")
 	)
 	(gr_arc
-		(start 220.375 110.3)
-		(mid 219.773959 110.051041)
-		(end 219.525 109.45)
+		(start 179.675 165.925)
+		(mid 179.073959 165.676041)
+		(end 178.825 165.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -586,8 +586,8 @@
 		(uuid "4c5eca6e-27b7-424b-b785-dba12f37758f")
 	)
 	(gr_line
-		(start 237.725 110.3)
-		(end 220.375 110.3)
+		(start 197.025 165.925)
+		(end 179.675 165.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -596,9 +596,9 @@
 		(uuid "fab1351d-b3bb-4ab1-87b0-7d0607067bee")
 	)
 	(gr_arc
-		(start 237.725 110.3)
-		(mid 238.326041 110.548959)
-		(end 238.575 111.15)
+		(start 197.025 165.925)
+		(mid 197.626041 166.173959)
+		(end 197.875 166.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -607,8 +607,8 @@
 		(uuid "43079595-5d28-4e8c-b8fd-d65fe79d54a2")
 	)
 	(gr_line
-		(start 238.575 111.45)
-		(end 238.575 111.15)
+		(start 197.875 167.075)
+		(end 197.875 166.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -617,9 +617,9 @@
 		(uuid "3c1f945a-0f1c-498a-aff8-1e455f9a6f70")
 	)
 	(gr_arc
-		(start 239.425 112.3)
-		(mid 238.823959 112.051041)
-		(end 238.575 111.45)
+		(start 198.725 167.925)
+		(mid 198.123959 167.676041)
+		(end 197.875 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -628,8 +628,8 @@
 		(uuid "a151c60d-bbee-4cda-ae8c-8d1b256c93b3")
 	)
 	(gr_line
-		(start 240.25 -24.05)
-		(end 191.35 -24.05)
+		(start 199.55 31.575)
+		(end 150.65 31.575)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -638,9 +638,9 @@
 		(uuid "4374e558-eedd-41ae-a6bc-f40c352b0166")
 	)
 	(gr_arc
-		(start 240.25 -24.05)
-		(mid 240.851041 -23.801041)
-		(end 241.1 -23.2)
+		(start 199.55 31.575)
+		(mid 200.151041 31.823959)
+		(end 200.4 32.425)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -649,8 +649,8 @@
 		(uuid "3cd2f8c7-1f95-4c81-a9f2-72c5ff145e42")
 	)
 	(gr_line
-		(start 241.1 -18.4)
-		(end 241.1 -23.2)
+		(start 200.4 37.225)
+		(end 200.4 32.425)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -659,9 +659,9 @@
 		(uuid "5f457d84-2da8-4565-b206-592a6e438467")
 	)
 	(gr_arc
-		(start 241.95 -17.55)
-		(mid 241.348959 -17.798959)
-		(end 241.1 -18.4)
+		(start 201.25 38.075)
+		(mid 200.648959 37.826041)
+		(end 200.4 37.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -670,8 +670,8 @@
 		(uuid "035c297a-a3c2-4b29-b3d0-3a715ab64894")
 	)
 	(gr_line
-		(start 241.95 -17.55)
-		(end 246.325 -17.55)
+		(start 201.25 38.075)
+		(end 205.625 38.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -680,9 +680,9 @@
 		(uuid "6ab03d84-7054-45e6-881e-35d0ba0c9285")
 	)
 	(gr_arc
-		(start 246.325 -17.55)
-		(mid 246.926041 -17.301041)
-		(end 247.175 -16.7)
+		(start 205.625 38.075)
+		(mid 206.226041 38.323959)
+		(end 206.475 38.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -691,8 +691,8 @@
 		(uuid "48d02f92-e680-4a49-aa58-087a8e1ba6cd")
 	)
 	(gr_line
-		(start 247.175 -16.7)
-		(end 247.175 -16.4)
+		(start 206.475 38.925)
+		(end 206.475 39.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -701,9 +701,9 @@
 		(uuid "29222e92-2cde-4aff-9b32-0815051d010a")
 	)
 	(gr_arc
-		(start 248.025 -15.55)
-		(mid 247.423959 -15.798959)
-		(end 247.175 -16.4)
+		(start 207.325 40.075)
+		(mid 206.723959 39.826041)
+		(end 206.475 39.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -712,8 +712,8 @@
 		(uuid "1e92bf04-8aca-480f-9767-09ee351b78c0")
 	)
 	(gr_line
-		(start 248.025 -15.55)
-		(end 269.85 -15.55)
+		(start 207.325 40.075)
+		(end 229.15 40.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -722,8 +722,8 @@
 		(uuid "0718f295-88a1-46a6-84b5-fdc4c60b40a2")
 	)
 	(gr_circle
-		(center 267.75 -12.85)
-		(end 268.85 -12.85)
+		(center 227.05 42.775)
+		(end 228.15 42.775)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -733,8 +733,8 @@
 		(uuid "61c627a9-ed12-4a80-8e9c-eeae54054993")
 	)
 	(gr_circle
-		(center 267.75 109.6)
-		(end 268.85 109.6)
+		(center 227.05 165.225)
+		(end 228.15 165.225)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -744,9 +744,9 @@
 		(uuid "75a91d79-9077-4f88-87e5-51c86ba6eef1")
 	)
 	(gr_arc
-		(start 269.85 -15.55)
-		(mid 270.451041 -15.301041)
-		(end 270.7 -14.7)
+		(start 229.15 40.075)
+		(mid 229.751041 40.323959)
+		(end 230 40.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -755,8 +755,8 @@
 		(uuid "056aaabc-f8a1-4223-b528-ef3128c5c6d0")
 	)
 	(gr_line
-		(start 269.85 112.3)
-		(end 239.425 112.3)
+		(start 229.15 167.925)
+		(end 198.725 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -765,8 +765,8 @@
 		(uuid "c53958f7-62d4-453d-ad11-e2d1d7a909ca")
 	)
 	(gr_line
-		(start 270.7 -14.7)
-		(end 270.7 -12.9)
+		(start 230 40.925)
+		(end 230 42.725)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -775,8 +775,8 @@
 		(uuid "a5cef308-8a9d-47f3-9277-411c81cdc25f")
 	)
 	(gr_line
-		(start 270.7 31.4)
-		(end 270.7 111.45)
+		(start 230 87.025)
+		(end 230 167.075)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -785,9 +785,9 @@
 		(uuid "0848f495-36ef-473e-b716-235f3b41b7a7")
 	)
 	(gr_arc
-		(start 270.7 31.4)
-		(mid 270.948959 30.798959)
-		(end 271.55 30.55)
+		(start 230 87.025)
+		(mid 230.248959 86.423959)
+		(end 230.85 86.175)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -796,9 +796,9 @@
 		(uuid "3c144eda-85ee-48ad-a08c-0c5abbb6f530")
 	)
 	(gr_arc
-		(start 270.7 111.45)
-		(mid 270.451041 112.051041)
-		(end 269.85 112.3)
+		(start 230 167.075)
+		(mid 229.751041 167.676041)
+		(end 229.15 167.925)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -807,9 +807,9 @@
 		(uuid "a9330e8e-f458-4978-867e-6c2121f51354")
 	)
 	(gr_arc
-		(start 271.55 -12.05)
-		(mid 270.948959 -12.298959)
-		(end 270.7 -12.9)
+		(start 230.85 43.575)
+		(mid 230.248959 43.326041)
+		(end 230 42.725)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -818,8 +818,8 @@
 		(uuid "9a916c9c-00db-4298-b845-8654d649321e")
 	)
 	(gr_line
-		(start 271.55 30.55)
-		(end 285.85 30.55)
+		(start 230.85 86.175)
+		(end 245.15 86.175)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -828,8 +828,8 @@
 		(uuid "bf751ad1-d61d-432e-8b6f-74e510be9599")
 	)
 	(gr_line
-		(start 285.85 -12.05)
-		(end 271.55 -12.05)
+		(start 245.15 43.575)
+		(end 230.85 43.575)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -838,9 +838,9 @@
 		(uuid "cfbb42c3-c4e2-4a69-ba7c-cfcada3d7cde")
 	)
 	(gr_arc
-		(start 285.85 -12.05)
-		(mid 286.451041 -11.801041)
-		(end 286.7 -11.2)
+		(start 245.15 43.575)
+		(mid 245.751041 43.823959)
+		(end 246 44.425)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -849,9 +849,9 @@
 		(uuid "0ac242d0-9550-4fb3-a034-cb9274af64cf")
 	)
 	(gr_arc
-		(start 286.7 29.7)
-		(mid 286.451041 30.301041)
-		(end 285.85 30.55)
+		(start 246 85.325)
+		(mid 245.751041 85.926041)
+		(end 245.15 86.175)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -860,8 +860,8 @@
 		(uuid "36f177c7-dcb3-434d-aded-32b87f8e50d9")
 	)
 	(gr_line
-		(start 286.7 29.7)
-		(end 286.7 -11.2)
+		(start 246 85.325)
+		(end 246 44.425)
 		(stroke
 			(width 0.15)
 			(type default)
