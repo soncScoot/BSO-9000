@@ -21572,6 +21572,7 @@
 		(property "Value" "OLED"
 			(at 0 -7.3 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "e8942f1c-5d30-4ac4-89af-368528c0d3df")
 			(effects
 				(font
