@@ -875,14 +875,18 @@ pcbs:
           shift: [-5.5, -5.08]
         params:
           net: RGB_DI
+          front: false
+          back: true
 
       rgb_end_left:
         what: pad
         where:
           ref: matrix_inner1_fn
-          shift: [-4.5, 4.5]
+          shift: [6.0, -5.5]
         params:
           net: RGB_UNDERGLOW
+          front: false
+          back: true
 
       # Plated Through-Holes for 3-Pin Underglow Strip Wires
       underglow_raw:
@@ -907,141 +911,158 @@ pcbs:
         params:
           net: RGB_UNDERGLOW
 
-      # 6-Pin Magnetic Pogo Connector (SMD pads on B.Cu flush with outer plate edge)
+      # 6-Pin Magnetic Pogo Connector (Plated Through-Holes for right-angle tails)
       pogo_gnd:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, 8.65]
         params:
           net: GND
-          front: false
-          back: true
+          label: GND
+          label_x: -1.4
+          label_y: 0
+          label_align: right
       pogo_vcc:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, 6.11]
         params:
           net: VCC
-          front: false
-          back: true
+          label: VCC
+          label_x: -1.4
+          label_y: 0
+          label_align: right
       pogo_sda:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, 3.57]
         params:
           net: SDA
-          front: false
-          back: true
+          label: SDA
+          label_x: -1.4
+          label_y: 0
+          label_align: right
       pogo_scl:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, 1.03]
         params:
           net: SCL
-          front: false
-          back: true
+          label: SCL
+          label_x: -1.4
+          label_y: 0
+          label_align: right
       pogo_tp_int:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, -1.51]
         params:
           net: TP_INT
-          front: false
-          back: true
+          label: INT
+          label_x: -1.4
+          label_y: 0
+          label_align: right
       pogo_tp_rst:
-        what: pad
+        what: thruhole
         where:
           ref: matrix_inner1_bottom
           shift: [14.30, -4.05]
         params:
           net: TP_RST
-          front: false
-          back: true
+          label: RST
+          label_x: -1.4
+          label_y: 0
+          label_align: right
 
       mcu:
-        what: promicro
+        what: rp2040_promicro
         where:
           ref: matrix_middle_fn
-          shift: [0, -4.0]
-          rotate: -90
+          shift: [0, -2.7]
+          rotate: 0
         params:
-          orientation: down
+          orientation: up
+          # Component-view Left column (top to bottom)
+          GP10: col1
+          GP0: RGB_DI
+          GP1: SERIAL_DATA
+          GND1: GND
+          GND2: GND
+          GP2: SDA
+          GP3: SCL
+          GP4: col0
+          GP5: row0
+          GP6: row1
+          GP7: row2
+          GP8: row3
+          GP9: row4
+          # Component-view Right column (top to bottom)
+          GP11: GP11
           RAW: RAW
-          GND: GND
+          GND3: GND
           RST: RST
           VCC: VCC
-          P21: col8
-          P20: col7
-          P19: col6
-          P18: col5
-          P15: col4
-          P14: col3
-          P16: col2
-          P10: col1
-          P1: SERIAL_DATA
-          P0: RGB_DI
-          P2: SDA
-          P3: SCL
-          P4: col0
-          P5: row0
-          P6: row1
-          P7: row2
-          P8: row3
-          P9: row4
+          GP29: col8
+          GP28: col7
+          GP27: col6
+          GP26: col5
+          GP22: col4
+          GP20: col3
+          GP23: col2
+          GP21: row5
 
-      # Plated Through-Holes for Elite-Pi Bottom-Edge Pins
+      # 5 Plated Through-Holes for RP2040 Bottom-Edge SPI Pins (GP12–GP16)
       mcu_lcd_cs_pad:
         what: thruhole
         where:
           ref: matrix_middle_fn
-          shift: [-6.35, -28.5]
+          shift: [-5.08, -28.5]
         params:
           net: LCD_CS
+          label: CS
 
       mcu_lcd_dc_pad:
         what: thruhole
         where:
           ref: matrix_middle_fn
-          shift: [-3.81, -28.5]
+          shift: [-2.54, -28.5]
         params:
           net: LCD_DC
-
-      mcu_lcd_res_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [-1.27, -28.5]
-        params:
-          net: LCD_RES
-
-      mcu_row5_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [1.27, -28.5]
-        params:
-          net: row5
-
-      mcu_lcd_mosi_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [3.81, -28.5]
-        params:
-          net: LCD_MOSI
+          label: DC
+          label_y: 2.9
 
       mcu_lcd_sck_pad:
         what: thruhole
         where:
           ref: matrix_middle_fn
-          shift: [6.35, -28.5]
+          shift: [0, -28.5]
         params:
           net: LCD_SCK
+          label: SCK
+
+      mcu_lcd_mosi_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [2.54, -28.5]
+        params:
+          net: LCD_MOSI
+          label: MOSI
+          label_y: 2.9
+
+      mcu_lcd_res_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [5.08, -28.5]
+        params:
+          net: LCD_RES
+          label: RES
 
       usbc_header:
         what: oled
@@ -1217,14 +1238,18 @@ pcbs:
           shift: [-5.5, -5.08]
         params:
           net: RGB_DI
+          front: false
+          back: true
 
       rgb_end_right:
         what: pad
         where:
           ref: mirror_matrix_inner1_fn
-          shift: [4.5, 4.5]
+          shift: [6.0, -5.5]
         params:
           net: RGB_UNDERGLOW
+          front: false
+          back: true
 
       # Plated Through-Holes for 3-Pin Underglow Strip Wires
       underglow_raw:
@@ -1249,141 +1274,158 @@ pcbs:
         params:
           net: RGB_UNDERGLOW
 
-      # 6-Pin Magnetic Pogo Connector (SMD pads on B.Cu flush with outer plate edge)
+      # 6-Pin Magnetic Pogo Connector (Right Half — Plated Through-Holes for right-angle tails)
       pogo_gnd:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, 8.65]
         params:
           net: GND
-          front: false
-          back: true
+          label: GND
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       pogo_vcc:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, 6.11]
         params:
           net: VCC
-          front: false
-          back: true
+          label: VCC
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       pogo_sda:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, 3.57]
         params:
           net: SDA
-          front: false
-          back: true
+          label: SDA
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       pogo_scl:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, 1.03]
         params:
           net: SCL
-          front: false
-          back: true
+          label: SCL
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       pogo_tp_int:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, -1.51]
         params:
           net: TP_INT
-          front: false
-          back: true
+          label: INT
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       pogo_tp_rst:
-        what: pad
+        what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
           shift: [14.30, -4.05]
         params:
           net: TP_RST
-          front: false
-          back: true
+          label: RST
+          label_x: 1.4
+          label_y: 0
+          label_align: left
 
       mcu:
-        what: promicro
+        what: rp2040_promicro
         where:
           ref: mirror_matrix_middle_fn
-          shift: [0, -4.0]
-          rotate: 90
+          shift: [0, -2.7]
+          rotate: 0
         params:
-          orientation: down
+          orientation: up
+          # Component-view Left column (top to bottom)
+          GP10: col1
+          GP0: RGB_DI
+          GP1: SERIAL_DATA
+          GND1: GND
+          GND2: GND
+          GP2: SDA
+          GP3: SCL
+          GP4: col0
+          GP5: row0
+          GP6: row1
+          GP7: row2
+          GP8: row3
+          GP9: row4
+          # Component-view Right column (top to bottom)
+          GP11: GP11
           RAW: RAW
-          GND: GND
+          GND3: GND
           RST: RST
           VCC: VCC
-          P21: col8
-          P20: col7
-          P19: col6
-          P18: col5
-          P15: col4
-          P14: col3
-          P16: col2
-          P10: col1
-          P1: SERIAL_DATA
-          P0: RGB_DI
-          P2: SDA
-          P3: SCL
-          P4: col0
-          P5: row0
-          P6: row1
-          P7: row2
-          P8: row3
-          P9: row4
+          GP29: col8
+          GP28: col7
+          GP27: col6
+          GP26: col5
+          GP22: col4
+          GP20: col3
+          GP23: col2
+          GP21: row5
 
-      # Plated Through-Holes for Elite-Pi Bottom-Edge Pins
+      # 5 Plated Through-Holes for RP2040 Bottom-Edge SPI Pins (GP12–GP16)
       mcu_lcd_cs_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [-6.35, -28.5]
+          shift: [-5.08, -28.5]
         params:
           net: LCD_CS
+          label: CS
 
       mcu_lcd_dc_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [-3.81, -28.5]
+          shift: [-2.54, -28.5]
         params:
           net: LCD_DC
-
-      mcu_lcd_res_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [-1.27, -28.5]
-        params:
-          net: LCD_RES
-
-      mcu_row5_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [1.27, -28.5]
-        params:
-          net: row5
-
-      mcu_lcd_mosi_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [3.81, -28.5]
-        params:
-          net: LCD_MOSI
+          label: DC
+          label_y: 2.9
 
       mcu_lcd_sck_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [6.35, -28.5]
+          shift: [0, -28.5]
         params:
           net: LCD_SCK
+          label: SCK
+
+      mcu_lcd_mosi_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [2.54, -28.5]
+        params:
+          net: LCD_MOSI
+          label: MOSI
+          label_y: 2.9
+
+      mcu_lcd_res_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [5.08, -28.5]
+        params:
+          net: LCD_RES
+          label: RES
 
       usbc_header:
         what: oled
