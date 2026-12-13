@@ -1,0 +1,1474 @@
+meta:
+  engine: 4.1.0
+  name: BSO-9000
+units:
+points:
+  mirror:
+    ref: matrix_inner1_upper
+    distance: 45
+  zones:
+    matrix:
+      anchor:
+        shift: [100, -100]
+      key:
+        padding: 19.05
+        spread: 19.05
+      columns:
+        # Col 1: +4 mm (LED chain goes UP: bottom -> fn)
+        outer4:
+          key.stagger: 4
+          rows:
+            bottom:
+              din: RGB_DI
+              dout: led_1
+            lower:
+              din: led_1
+              dout: led_2
+            home:
+              din: led_2
+              dout: led_3
+            upper:
+              din: led_3
+              dout: led_4
+            num:
+              din: led_4
+              dout: led_5
+            fn:
+              din: led_5
+              dout: led_6
+        # Col 2: +6 mm total (LED chain goes DOWN: fn -> bottom)
+        outer3:
+          key.stagger: 2
+          rows:
+            fn:
+              din: led_6
+              dout: led_7
+            num:
+              din: led_7
+              dout: led_8
+            upper:
+              din: led_8
+              dout: led_9
+            home:
+              din: led_9
+              dout: led_10
+            lower:
+              din: led_10
+              dout: led_11
+            bottom:
+              din: led_11
+              dout: led_12
+        # Cols 3-4: +4 mm total (Col 3 goes UP: bottom -> fn)
+        outer2:
+          key.stagger: -2
+          rows:
+            bottom:
+              din: led_12
+              dout: led_13
+            lower:
+              din: led_13
+              dout: led_14
+            home:
+              din: led_14
+              dout: led_15
+            upper:
+              din: led_15
+              dout: led_16
+            num:
+              din: led_16
+              dout: led_17
+            fn:
+              din: led_17
+              dout: led_18
+        # Col 4 goes DOWN: fn -> bottom
+        outer1:
+          rows:
+            fn:
+              din: led_18
+              dout: led_19
+            num:
+              din: led_19
+              dout: led_20
+            upper:
+              din: led_20
+              dout: led_21
+            home:
+              din: led_21
+              dout: led_22
+            lower:
+              din: led_22
+              dout: led_23
+            bottom:
+              din: led_23
+              dout: led_24
+        # Col 5 (Pinky): +6 mm total (goes UP: bottom -> fn)
+        pinky:
+          key.stagger: 2
+          rows:
+            bottom:
+              din: led_24
+              dout: led_25
+            lower:
+              din: led_25
+              dout: led_26
+            home:
+              din: led_26
+              dout: led_27
+            upper:
+              din: led_27
+              dout: led_28
+            num:
+              din: led_28
+              dout: led_29
+            fn:
+              din: led_29
+              dout: led_30
+        # Cols 6-7 (Ring & Middle peak): +9 mm total (Col 6 goes DOWN: fn -> bottom)
+        ring:
+          key.stagger: 3
+          rows:
+            fn:
+              din: led_30
+              dout: led_31
+            num:
+              din: led_31
+              dout: led_32
+            upper:
+              din: led_32
+              dout: led_33
+            home:
+              din: led_33
+              dout: led_34
+            lower:
+              din: led_34
+              dout: led_35
+            bottom:
+              din: led_35
+              dout: led_36
+        # Col 7 goes UP: bottom -> fn
+        middle:
+          key.stagger: 0
+          rows:
+            bottom:
+              din: led_36
+              dout: led_37
+            lower:
+              din: led_37
+              dout: led_38
+            home:
+              din: led_38
+              dout: led_39
+            upper:
+              din: led_39
+              dout: led_40
+            num:
+              din: led_40
+              dout: led_41
+            fn:
+              din: led_41
+              dout: led_42
+        # Col 8 (Index): +6 mm total (goes DOWN: fn -> bottom)
+        index:
+          key.stagger: -3
+          rows:
+            fn:
+              din: led_42
+              dout: led_43
+            num:
+              din: led_43
+              dout: led_44
+            upper:
+              din: led_44
+              dout: led_45
+            home:
+              din: led_45
+              dout: led_46
+            lower:
+              din: led_46
+              dout: led_47
+            bottom:
+              din: led_47
+              dout: led_48
+        # Col 9 (Inner): +4 mm total (goes UP: bottom -> fn, exits to RGB_UNDERGLOW)
+        inner1:
+          key.stagger: -2
+          rows:
+            bottom:
+              din: led_48
+              dout: led_49
+            lower:
+              din: led_49
+              dout: led_50
+            home:
+              din: led_50
+              dout: led_51
+            upper:
+              din: led_51
+              dout: led_52
+            num:
+              din: led_52
+              dout: led_53
+            fn:
+              din: led_53
+              dout: RGB_UNDERGLOW
+      rows:
+        bottom:
+        lower:
+        home:
+        upper:
+        num:
+        fn:
+
+outlines:
+  # Raw polygons (referenced below with fillet: 0.85 so BOTH concave and convex corners round)
+  _base_left_raw:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer4_fn
+          shift: [-10.2, 10.7]
+        - ref: matrix_outer4_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_outer3_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_outer3_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_outer2_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_outer1_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_pinky_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_pinky_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_ring_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_middle_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_index_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_index_fn
+          shift: [9.525, 10.7]
+        - ref: matrix_inner1_fn
+          shift: [-9.525, 10.7]
+        - ref: matrix_inner1_fn
+          shift: [12.7, 10.7]
+        - ref: matrix_inner1_bottom
+          shift: [12.7, -10.7]
+        - ref: matrix_inner1_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_index_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_index_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_middle_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_ring_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_pinky_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_pinky_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_outer1_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_outer2_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_outer3_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_outer3_bottom
+          shift: [-9.525, -10.7]
+        - ref: matrix_outer4_bottom
+          shift: [9.525, -10.7]
+        - ref: matrix_outer4_bottom
+          shift: [-10.2, -10.7]
+
+  _base_right_raw:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: mirror_matrix_outer4_fn
+          shift: [-10.2, 10.7]
+        - ref: mirror_matrix_outer4_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_outer3_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_outer3_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_outer2_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_outer1_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_pinky_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_pinky_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_ring_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_middle_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_index_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_index_fn
+          shift: [9.525, 10.7]
+        - ref: mirror_matrix_inner1_fn
+          shift: [-9.525, 10.7]
+        - ref: mirror_matrix_inner1_fn
+          shift: [12.7, 10.7]
+        - ref: mirror_matrix_inner1_bottom
+          shift: [12.7, -10.7]
+        - ref: mirror_matrix_inner1_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_index_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_index_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_middle_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_ring_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_pinky_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_pinky_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_outer1_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_outer2_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_outer3_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_outer3_bottom
+          shift: [-9.525, -10.7]
+        - ref: mirror_matrix_outer4_bottom
+          shift: [9.525, -10.7]
+        - ref: mirror_matrix_outer4_bottom
+          shift: [-10.2, -10.7]
+
+  # Base left/right switch-area polygons (all concave & convex corners rounded at 0.85 mm)
+  base_left:
+    - name: _base_left_raw
+      fillet: 0.85
+
+  base_right:
+    - name: _base_right_raw
+      fillet: 0.85
+
+  # Shine-through cutouts with vertical dogbones (0.23 mm clear of B.Cu pads)
+  led_cutouts_left:
+    - what: rectangle
+      where: /^matrix_/
+      adjust:
+        shift: [0, -5.08]
+      size: [3.2, 2.9]
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-1.22, -3.85]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [1.22, -3.85]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-1.22, -6.31]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [1.22, -6.31]
+      radius: 0.45
+
+  led_cutouts_right:
+    - what: rectangle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [0, -5.08]
+      size: [3.2, 2.9]
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [-1.22, -3.85]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [1.22, -3.85]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [-1.22, -6.31]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [1.22, -6.31]
+      radius: 0.45
+
+  # Left PCB outline (MCU/USB tab + 23.0 mm display tab + trimmed 5.7 mm pogo tab + LED cutouts)
+  board_left:
+    - name: base_left
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_middle_fn
+        shift: [1.5, 8.5]
+      size: [42.0, 14.0]
+      fillet: 1.5
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_inner1_fn
+        shift: [18.5, -8.5]
+      size: [23.0, 34.0]
+      fillet: 1.5
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_inner1_bottom
+        shift: [13.15, 2.3]
+      size: [5.7, 17.5]
+      fillet: 1.0
+    - name: led_cutouts_left
+      operation: subtract
+
+  # Right PCB outline (mirrored MCU/USB tab + 23.0 mm display tab + trimmed 5.7 mm pogo tab + LED cutouts)
+  board_right:
+    - name: base_right
+    - what: rectangle
+      operation: add
+      where:
+        ref: mirror_matrix_middle_fn
+        shift: [1.5, 8.5]
+      size: [42.0, 14.0]
+      fillet: 1.5
+    - what: rectangle
+      operation: add
+      where:
+        ref: mirror_matrix_inner1_fn
+        shift: [18.5, -8.5]
+      size: [23.0, 34.0]
+      fillet: 1.5
+    - what: rectangle
+      operation: add
+      where:
+        ref: mirror_matrix_inner1_bottom
+        shift: [13.15, 2.3]
+      size: [5.7, 17.5]
+      fillet: 1.0
+    - name: led_cutouts_right
+      operation: subtract
+
+  # Standard 14 mm x 14 mm MX switch cutouts
+  switch_cutouts_left:
+    - what: rectangle
+      where: /^matrix_/
+      size: [14.0, 14.0]
+
+  # Reversible 1.14" ST7789 IPS viewing window (17.6 x 31.1 mm glass + 0.7/0.8 mm JLCPCB tolerance)
+  screen_cutout_left:
+    - what: rectangle
+      where:
+        ref: matrix_inner1_fn
+        shift: [20.7, -8.5]
+      size: [18.3, 31.9]
+      fillet: 0.5
+
+  # Standoff holes (centered inside the 5.15 mm middle_layer walls)
+  standoff_holes_left:
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_outer4_fn
+        shift: [-13.10, 13.60]
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_pinky_fn
+        shift: [-1.5, 13.60]
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_inner1_fn
+        shift: [15.35, 13.60]
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_outer4_bottom
+        shift: [-13.10, -13.60]
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_pinky_bottom
+        shift: [1.5, -13.60]
+    - what: circle
+      radius: 1.1
+      where:
+        ref: matrix_inner1_bottom
+        shift: [15.35, -13.60]
+
+  # Direct-offset helper shapes (flush top USB-C edge on plates & middle_layer)
+  _plate_outer_raw:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer4_fn
+          shift: [-15.80, 16.30]
+        - ref: matrix_outer4_fn
+          shift: [5.225, 16.30]
+        - ref: matrix_outer3_fn
+          shift: [-13.825, 16.30]
+        - ref: matrix_outer3_fn
+          shift: [13.825, 16.30]
+        - ref: matrix_outer2_fn
+          shift: [-5.225, 16.30]
+        - ref: matrix_outer1_fn
+          shift: [5.225, 16.30]
+        - ref: matrix_pinky_fn
+          shift: [-13.825, 16.30]
+        - ref: matrix_pinky_fn
+          shift: [5.225, 16.30]
+        - ref: matrix_ring_fn
+          shift: [-13.825, 16.30]
+        - ref: matrix_middle_fn
+          shift: [13.825, 16.30]
+        - ref: matrix_index_fn
+          shift: [-5.225, 16.30]
+        - ref: matrix_index_fn
+          shift: [13.825, 16.30]
+        - ref: matrix_inner1_fn
+          shift: [-5.225, 16.30]
+        - ref: matrix_inner1_fn
+          shift: [18.30, 16.30]
+        - ref: matrix_inner1_bottom
+          shift: [18.30, -16.30]
+        - ref: matrix_inner1_bottom
+          shift: [-13.825, -16.30]
+        - ref: matrix_index_bottom
+          shift: [5.225, -16.30]
+        - ref: matrix_index_bottom
+          shift: [-13.825, -16.30]
+        - ref: matrix_middle_bottom
+          shift: [5.225, -16.30]
+        - ref: matrix_ring_bottom
+          shift: [-5.225, -16.30]
+        - ref: matrix_pinky_bottom
+          shift: [13.825, -16.30]
+        - ref: matrix_pinky_bottom
+          shift: [-5.225, -16.30]
+        - ref: matrix_outer1_bottom
+          shift: [13.825, -16.30]
+        - ref: matrix_outer2_bottom
+          shift: [-13.825, -16.30]
+        - ref: matrix_outer3_bottom
+          shift: [5.225, -16.30]
+        - ref: matrix_outer3_bottom
+          shift: [-5.225, -16.30]
+        - ref: matrix_outer4_bottom
+          shift: [13.825, -16.30]
+        - ref: matrix_outer4_bottom
+          shift: [-15.80, -16.30]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_middle_fn
+        shift: [1.5, 6.75]
+      size: [50.6, 19.1]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_inner1_fn
+        shift: [18.5, -8.5]
+      size: [31.6, 42.6]
+
+  _middle_outer_raw:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer4_fn
+          shift: [-15.70, 16.20]
+        - ref: matrix_outer4_fn
+          shift: [5.325, 16.20]
+        - ref: matrix_outer3_fn
+          shift: [-13.725, 16.20]
+        - ref: matrix_outer3_fn
+          shift: [13.725, 16.20]
+        - ref: matrix_outer2_fn
+          shift: [-5.325, 16.20]
+        - ref: matrix_outer1_fn
+          shift: [5.325, 16.20]
+        - ref: matrix_pinky_fn
+          shift: [-13.725, 16.20]
+        - ref: matrix_pinky_fn
+          shift: [5.325, 16.20]
+        - ref: matrix_ring_fn
+          shift: [-13.725, 16.20]
+        - ref: matrix_middle_fn
+          shift: [13.725, 16.20]
+        - ref: matrix_index_fn
+          shift: [-5.325, 16.20]
+        - ref: matrix_index_fn
+          shift: [13.725, 16.20]
+        - ref: matrix_inner1_fn
+          shift: [-5.325, 16.20]
+        - ref: matrix_inner1_fn
+          shift: [18.20, 16.20]
+        - ref: matrix_inner1_bottom
+          shift: [18.20, -16.20]
+        - ref: matrix_inner1_bottom
+          shift: [-13.725, -16.20]
+        - ref: matrix_index_bottom
+          shift: [5.325, -16.20]
+        - ref: matrix_index_bottom
+          shift: [-13.725, -16.20]
+        - ref: matrix_middle_bottom
+          shift: [5.325, -16.20]
+        - ref: matrix_ring_bottom
+          shift: [-5.325, -16.20]
+        - ref: matrix_pinky_bottom
+          shift: [13.725, -16.20]
+        - ref: matrix_pinky_bottom
+          shift: [-5.325, -16.20]
+        - ref: matrix_outer1_bottom
+          shift: [13.725, -16.20]
+        - ref: matrix_outer2_bottom
+          shift: [-13.725, -16.20]
+        - ref: matrix_outer3_bottom
+          shift: [5.325, -16.20]
+        - ref: matrix_outer3_bottom
+          shift: [-5.325, -16.20]
+        - ref: matrix_outer4_bottom
+          shift: [13.725, -16.20]
+        - ref: matrix_outer4_bottom
+          shift: [-15.70, -16.20]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_middle_fn
+        shift: [1.5, 6.75]
+      size: [50.4, 18.9]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_inner1_fn
+        shift: [18.5, -8.5]
+      size: [31.4, 42.4]
+
+  # 0.35 mm clearance outside base_left (5.15 mm walls, 3.15 mm right display wall)
+  _middle_inner_raw:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer4_fn
+          shift: [-10.55, 11.05]
+        - ref: matrix_outer4_fn
+          shift: [9.175, 11.05]
+        - ref: matrix_outer3_fn
+          shift: [-9.875, 11.05]
+        - ref: matrix_outer3_fn
+          shift: [9.875, 11.05]
+        - ref: matrix_outer2_fn
+          shift: [-9.175, 11.05]
+        - ref: matrix_outer1_fn
+          shift: [9.175, 11.05]
+        - ref: matrix_pinky_fn
+          shift: [-9.875, 11.05]
+        - ref: matrix_pinky_fn
+          shift: [9.175, 11.05]
+        - ref: matrix_ring_fn
+          shift: [-9.875, 11.05]
+        - ref: matrix_middle_fn
+          shift: [9.875, 11.05]
+        - ref: matrix_index_fn
+          shift: [-9.175, 11.05]
+        - ref: matrix_index_fn
+          shift: [9.875, 11.05]
+        - ref: matrix_inner1_fn
+          shift: [-9.175, 11.05]
+        - ref: matrix_inner1_fn
+          shift: [13.05, 11.05]
+        - ref: matrix_inner1_bottom
+          shift: [13.05, -11.05]
+        - ref: matrix_inner1_bottom
+          shift: [-9.875, -11.05]
+        - ref: matrix_index_bottom
+          shift: [9.175, -11.05]
+        - ref: matrix_index_bottom
+          shift: [-9.875, -11.05]
+        - ref: matrix_middle_bottom
+          shift: [9.175, -11.05]
+        - ref: matrix_ring_bottom
+          shift: [-9.175, -11.05]
+        - ref: matrix_pinky_bottom
+          shift: [9.875, -11.05]
+        - ref: matrix_pinky_bottom
+          shift: [-9.175, -11.05]
+        - ref: matrix_outer1_bottom
+          shift: [9.875, -11.05]
+        - ref: matrix_outer2_bottom
+          shift: [-9.875, -11.05]
+        - ref: matrix_outer3_bottom
+          shift: [9.175, -11.05]
+        - ref: matrix_outer3_bottom
+          shift: [-9.175, -11.05]
+        - ref: matrix_outer4_bottom
+          shift: [9.875, -11.05]
+        - ref: matrix_outer4_bottom
+          shift: [-10.55, -11.05]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_middle_fn
+        shift: [1.5, 6.10]
+      size: [42.7, 9.9]
+    - what: rectangle
+      operation: add
+      where:
+        ref: matrix_inner1_fn
+        shift: [18.85, -8.5]
+      size: [24.4, 34.7]
+
+  # Left FR4 Plates & 3D-Printed Middle Frame (202.30 mm x 136.15 mm — under 8" x 8")
+  plate_top:
+    - name: _plate_outer_raw
+      fillet: 0.85
+    - name: switch_cutouts_left
+      operation: subtract
+    - name: screen_cutout_left
+      operation: subtract
+    - name: standoff_holes_left
+      operation: subtract
+
+  plate_bottom:
+    - name: _plate_outer_raw
+      fillet: 0.85
+    - name: standoff_holes_left
+      operation: subtract
+
+  middle_layer:
+    - name: _middle_outer_raw
+      fillet: 0.85
+    - name: _middle_inner_raw
+      fillet: 0.85
+      operation: subtract
+    - name: standoff_holes_left
+      operation: subtract
+
+  # Right FR4 Plates & 3D-Printed Middle Frame (identical when flipped)
+  # Right Top/Bottom Plate can be printed identically
+  # Right Middle Layer will be mirrored in FreeCAD
+
+pcbs:
+  # ==========================================
+  # LEFT HALF PCB (bso9000_left.kicad_pcb)
+  # ==========================================
+  bso9000_left:
+    template: kicad8
+    outlines:
+      main:
+        outline: board_left
+    footprints:
+      mx_hotswap:
+        what: mx
+        where: /^matrix_(?!middle_(fn|num)$)/
+        params:
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+          reverse: false
+          hotswap: true
+          keycaps: true
+
+      mx_millmax_under_mcu:
+        what: mx
+        where: /^matrix_middle_(fn|num)$/
+        params:
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+          reverse: false
+          hotswap: false
+          keycaps: true
+
+      diode:
+        what: diode
+        where: /^matrix_(?!middle_(fn|num)$|inner1_(fn|num)$)/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [7.8, -1.5]
+          rotate: 90
+
+      diode_inner1:
+        what: diode
+        where: /^matrix_inner1_(fn|num)$/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, 8.8]
+          rotate: 0
+
+      diode_under_mcu:
+        what: diode
+        where: /^matrix_middle_(fn|num)$/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, 8.8]
+
+      # Rear-mounted SK6812 MINI-E SMD pads on B.Cu flanking the 3.2 x 2.9 mm dogbone cutout
+      led_vcc:
+        what: pad
+        where: /^matrix_/
+        params:
+          net: RAW
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [-2.65, -4.23]
+
+      led_dout:
+        what: pad
+        where: /^matrix_/
+        params:
+          net: "{{dout}}"
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [-2.65, -5.93]
+
+      led_gnd:
+        what: pad
+        where: /^matrix_/
+        params:
+          net: GND
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [2.65, -4.23]
+
+      led_din:
+        what: pad
+        where: /^matrix_/
+        params:
+          net: "{{din}}"
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [2.65, -5.93]
+
+      rgb_start_left:
+        what: pad
+        where:
+          ref: matrix_outer4_bottom
+          shift: [-5.5, -5.08]
+        params:
+          net: RGB_DI
+
+      rgb_end_left:
+        what: pad
+        where:
+          ref: matrix_inner1_fn
+          shift: [-4.5, 4.5]
+        params:
+          net: RGB_UNDERGLOW
+
+      # Plated Through-Holes for 3-Pin Underglow Strip Wires
+      underglow_raw:
+        what: thruhole
+        where:
+          ref: matrix_inner1_upper
+          shift: [-2.54, -9.5]
+        params:
+          net: RAW
+      underglow_gnd:
+        what: thruhole
+        where:
+          ref: matrix_inner1_upper
+          shift: [0, -9.5]
+        params:
+          net: GND
+      underglow_data:
+        what: thruhole
+        where:
+          ref: matrix_inner1_upper
+          shift: [2.54, -9.5]
+        params:
+          net: RGB_UNDERGLOW
+
+      # 6-Pin Magnetic Pogo Connector (SMD pads on B.Cu flush with outer plate edge)
+      pogo_gnd:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, 8.65]
+        params:
+          net: GND
+          front: false
+          back: true
+      pogo_vcc:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, 6.11]
+        params:
+          net: VCC
+          front: false
+          back: true
+      pogo_sda:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, 3.57]
+        params:
+          net: SDA
+          front: false
+          back: true
+      pogo_scl:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, 1.03]
+        params:
+          net: SCL
+          front: false
+          back: true
+      pogo_tp_int:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, -1.51]
+        params:
+          net: TP_INT
+          front: false
+          back: true
+      pogo_tp_rst:
+        what: pad
+        where:
+          ref: matrix_inner1_bottom
+          shift: [14.30, -4.05]
+        params:
+          net: TP_RST
+          front: false
+          back: true
+
+      mcu:
+        what: promicro
+        where:
+          ref: matrix_middle_fn
+          shift: [0, -4.0]
+          rotate: -90
+        params:
+          orientation: down
+          RAW: RAW
+          GND: GND
+          RST: RST
+          VCC: VCC
+          P21: col8
+          P20: col7
+          P19: col6
+          P18: col5
+          P15: col4
+          P14: col3
+          P16: col2
+          P10: col1
+          P1: SERIAL_DATA
+          P0: RGB_DI
+          P2: SDA
+          P3: SCL
+          P4: col0
+          P5: row0
+          P6: row1
+          P7: row2
+          P8: row3
+          P9: row4
+
+      # Plated Through-Holes for Elite-Pi Bottom-Edge Pins
+      mcu_lcd_cs_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [-6.35, -28.5]
+        params:
+          net: LCD_CS
+
+      mcu_lcd_dc_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [-3.81, -28.5]
+        params:
+          net: LCD_DC
+
+      mcu_lcd_res_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [-1.27, -28.5]
+        params:
+          net: LCD_RES
+
+      mcu_row5_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [1.27, -28.5]
+        params:
+          net: row5
+
+      mcu_lcd_mosi_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [3.81, -28.5]
+        params:
+          net: LCD_MOSI
+
+      mcu_lcd_sck_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn
+          shift: [6.35, -28.5]
+        params:
+          net: LCD_SCK
+
+      usbc_header:
+        what: oled
+        where:
+          ref: matrix_index_fn
+          shift: [3.5, 12.8]
+          rotate: -90
+        params:
+          GND: RAW
+          VCC: SERIAL_DATA
+          SDA: GND
+          SCL: SERIAL_DATA
+
+      # 8-Pin SPI IPS Display Header (Plated Through-Holes — inner left side of display tab)
+      lcd_blk:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, 0.39]
+        params:
+          net: VCC
+      lcd_cs:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -2.15]
+        params:
+          net: LCD_CS
+      lcd_dc:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -4.69]
+        params:
+          net: LCD_DC
+      lcd_res:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -7.23]
+        params:
+          net: LCD_RES
+      lcd_sda:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -9.77]
+        params:
+          net: LCD_MOSI
+      lcd_scl:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -12.31]
+        params:
+          net: LCD_SCK
+      lcd_vcc:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -14.85]
+        params:
+          net: VCC
+      lcd_gnd:
+        what: thruhole
+        where:
+          ref: matrix_inner1_fn
+          shift: [9.30, -17.39]
+        params:
+          net: GND
+
+  # ==========================================
+  # RIGHT HALF PCB (bso9000_right.kicad_pcb)
+  # ==========================================
+  bso9000_right:
+    template: kicad8
+    outlines:
+      main:
+        outline: board_right
+    footprints:
+      mx_hotswap:
+        what: mx
+        where: /^mirror_matrix_(?!middle_(fn|num)$)/
+        params:
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+          reverse: false
+          hotswap: true
+          keycaps: true
+
+      mx_millmax_under_mcu:
+        what: mx
+        where: /^mirror_matrix_middle_(fn|num)$/
+        params:
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+          reverse: false
+          hotswap: false
+          keycaps: true
+
+      diode:
+        what: diode
+        where: /^mirror_matrix_(?!middle_(fn|num)$)/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [-7.8, -1.5]
+          rotate: 90
+
+      diode_under_mcu:
+        what: diode
+        where: /^mirror_matrix_middle_(fn|num)$/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, 8.8]
+
+      # Rear-mounted SK6812 MINI-E SMD pads on B.Cu flanking the 3.2 x 2.9 mm dogbone cutout
+      led_vcc:
+        what: pad
+        where: /^mirror_matrix_/
+        params:
+          net: RAW
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [-2.65, -4.23]
+
+      led_dout:
+        what: pad
+        where: /^mirror_matrix_/
+        params:
+          net: "{{dout}}"
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [-2.65, -5.93]
+
+      led_gnd:
+        what: pad
+        where: /^mirror_matrix_/
+        params:
+          net: GND
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [2.65, -4.23]
+
+      led_din:
+        what: pad
+        where: /^mirror_matrix_/
+        params:
+          net: "{{din}}"
+          front: false
+          back: true
+          width: 1.5
+          height: 1.0
+        adjust:
+          shift: [2.65, -5.93]
+
+      rgb_start_right:
+        what: pad
+        where:
+          ref: mirror_matrix_outer4_bottom
+          shift: [-5.5, -5.08]
+        params:
+          net: RGB_DI
+
+      rgb_end_right:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [4.5, 4.5]
+        params:
+          net: RGB_UNDERGLOW
+
+      # Plated Through-Holes for 3-Pin Underglow Strip Wires
+      underglow_raw:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_upper
+          shift: [-2.54, -9.5]
+        params:
+          net: RAW
+      underglow_gnd:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_upper
+          shift: [0, -9.5]
+        params:
+          net: GND
+      underglow_data:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_upper
+          shift: [2.54, -9.5]
+        params:
+          net: RGB_UNDERGLOW
+
+      # 6-Pin Magnetic Pogo Connector (SMD pads on B.Cu flush with outer plate edge)
+      pogo_gnd:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, 8.65]
+        params:
+          net: GND
+          front: false
+          back: true
+      pogo_vcc:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, 6.11]
+        params:
+          net: VCC
+          front: false
+          back: true
+      pogo_sda:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, 3.57]
+        params:
+          net: SDA
+          front: false
+          back: true
+      pogo_scl:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, 1.03]
+        params:
+          net: SCL
+          front: false
+          back: true
+      pogo_tp_int:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, -1.51]
+        params:
+          net: TP_INT
+          front: false
+          back: true
+      pogo_tp_rst:
+        what: pad
+        where:
+          ref: mirror_matrix_inner1_bottom
+          shift: [14.30, -4.05]
+        params:
+          net: TP_RST
+          front: false
+          back: true
+
+      mcu:
+        what: promicro
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [0, -4.0]
+          rotate: 90
+        params:
+          orientation: down
+          RAW: RAW
+          GND: GND
+          RST: RST
+          VCC: VCC
+          P21: col8
+          P20: col7
+          P19: col6
+          P18: col5
+          P15: col4
+          P14: col3
+          P16: col2
+          P10: col1
+          P1: SERIAL_DATA
+          P0: RGB_DI
+          P2: SDA
+          P3: SCL
+          P4: col0
+          P5: row0
+          P6: row1
+          P7: row2
+          P8: row3
+          P9: row4
+
+      # Plated Through-Holes for Elite-Pi Bottom-Edge Pins
+      mcu_lcd_cs_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [-6.35, -28.5]
+        params:
+          net: LCD_CS
+
+      mcu_lcd_dc_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [-3.81, -28.5]
+        params:
+          net: LCD_DC
+
+      mcu_lcd_res_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [-1.27, -28.5]
+        params:
+          net: LCD_RES
+
+      mcu_row5_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [1.27, -28.5]
+        params:
+          net: row5
+
+      mcu_lcd_mosi_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [3.81, -28.5]
+        params:
+          net: LCD_MOSI
+
+      mcu_lcd_sck_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [6.35, -28.5]
+        params:
+          net: LCD_SCK
+
+      usbc_header:
+        what: oled
+        where:
+          ref: mirror_matrix_index_fn
+          shift: [-8.7, 12.8]
+          rotate: 90
+        params:
+          GND: RAW
+          VCC: SERIAL_DATA
+          SDA: GND
+          SCL: SERIAL_DATA
+
+      # 8-Pin SPI IPS Display Header (Plated Through-Holes — GND at top, BLK at bottom)
+      lcd_gnd:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, 0.39]
+        params:
+          net: GND
+      lcd_vcc:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -2.15]
+        params:
+          net: VCC
+      lcd_scl:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -4.69]
+        params:
+          net: LCD_SCK
+      lcd_sda:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -7.23]
+        params:
+          net: LCD_MOSI
+      lcd_res:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -9.77]
+        params:
+          net: LCD_RES
+      lcd_dc:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -12.31]
+        params:
+          net: LCD_DC
+      lcd_cs:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -14.85]
+        params:
+          net: LCD_CS
+      lcd_blk:
+        what: thruhole
+        where:
+          ref: mirror_matrix_inner1_fn
+          shift: [9.30, -17.39]
+        params:
+          net: VCC
+
+  # ==========================================
+  # TOP PLATE (bso9000_plate_top.kicad_pcb)
+  # ==========================================
+  bso9000_plate_top:
+    template: kicad8
+    outlines:
+      main:
+        outline: plate_top
+
+  # ==========================================
+  # BOTTOM PLATE (bso9000_plate_bottom.kicad_pcb)
+  # ==========================================
+  bso9000_plate_bottom:
+    template: kicad8
+    outlines:
+      main:
+        outline: plate_bottom
