@@ -487,13 +487,13 @@ outlines:
         shift: [7.00, 6.55]
       radius: 0.45
 
-  # Reversible 1.14" ST7789 IPS viewing window (17.6 x 31.1 mm glass + 0.7/0.8 mm JLCPCB tolerance)
+  # Reversible 1.14" ST7789 IPS viewing window (extended +1.15 mm right to +31.00 mm)
   screen_cutout_left:
     - what: rectangle
       where:
         ref: matrix_inner1_fn
-        shift: [20.7, -8.5]
-      size: [18.3, 31.9]
+        shift: [21.275, -8.5]
+      size: [19.45, 31.9]
       fillet: 0.5
 
   # Screw clearance holes for FR4 top/bottom plates (2.20 mm diameter for M2 screws)
@@ -1135,42 +1135,42 @@ pcbs:
           label: R5
           label_y: 2.9
 
-      # Bottom-mounted USB-C Breakout Header (G, D+, D-, V left-to-right in top view)
-      usbc_gnd:
+      # Bottom-mounted USB-C Breakout Header (V, D-, D+, G left-to-right in top view)
+      usbc_vcc:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [-7.62, 8.5]
+          shift: [-7.62, 8.55]
         params:
-          net: GND
-          label: G
-          label_y: 1.6
-      usbc_dp:
-        what: thruhole
-        where:
-          ref: matrix_index_fn
-          shift: [-5.08, 8.5]
-        params:
-          net: SERIAL_DATA
-          label: D+
+          net: RAW
+          label: V
           label_y: 1.6
       usbc_dm:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [-2.54, 8.5]
+          shift: [-5.08, 8.55]
         params:
           net: SERIAL_DATA
           label: D-
           label_y: 1.6
-      usbc_vcc:
+      usbc_dp:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [0.0, 8.5]
+          shift: [-2.54, 8.55]
         params:
-          net: RAW
-          label: V
+          net: SERIAL_DATA
+          label: D+
+          label_y: 1.6
+      usbc_gnd:
+        what: thruhole
+        where:
+          ref: matrix_index_fn
+          shift: [0.0, 8.55]
+        params:
+          net: GND
+          label: G
           label_y: 1.6
 
       # 8-Pin SPI IPS Display Header (Plated Through-Holes — inner left side of display tab)
@@ -1542,42 +1542,42 @@ pcbs:
           label: R5
           label_y: 2.9
 
-      # Bottom-mounted USB-C Breakout Header (G, D+, D-, V left-to-right in top view)
-      usbc_gnd:
+      # Bottom-mounted USB-C Breakout Header (V, D-, D+, G left-to-right in top view)
+      usbc_vcc:
         what: thruhole
         where:
           ref: mirror_matrix_index_fn
-          shift: [0.0, 8.5]
+          shift: [0.0, 9.50]
         params:
-          net: GND
-          label: G
-          label_y: 1.6
-      usbc_dp:
-        what: thruhole
-        where:
-          ref: mirror_matrix_index_fn
-          shift: [-2.54, 8.5]
-        params:
-          net: SERIAL_DATA
-          label: D+
+          net: RAW
+          label: V
           label_y: 1.6
       usbc_dm:
         what: thruhole
         where:
           ref: mirror_matrix_index_fn
-          shift: [-5.08, 8.5]
+          shift: [-2.54, 9.50]
         params:
           net: SERIAL_DATA
           label: D-
           label_y: 1.6
-      usbc_vcc:
+      usbc_dp:
         what: thruhole
         where:
           ref: mirror_matrix_index_fn
-          shift: [-7.62, 8.5]
+          shift: [-5.08, 9.50]
         params:
-          net: RAW
-          label: V
+          net: SERIAL_DATA
+          label: D+
+          label_y: 1.6
+      usbc_gnd:
+        what: thruhole
+        where:
+          ref: mirror_matrix_index_fn
+          shift: [-7.62, 9.50]
+        params:
+          net: GND
+          label: G
           label_y: 1.6
 
       # Under bso9000_right — 8-Pin SPI IPS Display Header (shifted 0.70 mm outward)
