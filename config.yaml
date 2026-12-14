@@ -1135,17 +1135,43 @@ pcbs:
           label: R5
           label_y: 2.9
 
-      usbc_header:
-        what: oled
+      # Bottom-mounted USB-C Breakout Header (G, D+, D-, V left-to-right in top view)
+      usbc_gnd:
+        what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [3.5, 12.8]
-          rotate: -90
+          shift: [-7.62, 8.5]
         params:
-          GND: RAW
-          VCC: SERIAL_DATA
-          SDA: GND
-          SCL: SERIAL_DATA
+          net: GND
+          label: G
+          label_y: 1.6
+      usbc_dp:
+        what: thruhole
+        where:
+          ref: matrix_index_fn
+          shift: [-5.08, 8.5]
+        params:
+          net: SERIAL_DATA
+          label: D+
+          label_y: 1.6
+      usbc_dm:
+        what: thruhole
+        where:
+          ref: matrix_index_fn
+          shift: [-2.54, 8.5]
+        params:
+          net: SERIAL_DATA
+          label: D-
+          label_y: 1.6
+      usbc_vcc:
+        what: thruhole
+        where:
+          ref: matrix_index_fn
+          shift: [0.0, 8.5]
+        params:
+          net: RAW
+          label: V
+          label_y: 1.6
 
       # 8-Pin SPI IPS Display Header (Plated Through-Holes — inner left side of display tab)
       lcd_blk:
@@ -1516,17 +1542,43 @@ pcbs:
           label: R5
           label_y: 2.9
 
-      usbc_header:
-        what: oled
+      # Bottom-mounted USB-C Breakout Header (G, D+, D-, V left-to-right in top view)
+      usbc_gnd:
+        what: thruhole
         where:
           ref: mirror_matrix_index_fn
-          shift: [-8.7, 12.8]
-          rotate: 90
+          shift: [0.0, 8.5]
         params:
-          GND: RAW
-          VCC: SERIAL_DATA
-          SDA: GND
-          SCL: SERIAL_DATA
+          net: GND
+          label: G
+          label_y: 1.6
+      usbc_dp:
+        what: thruhole
+        where:
+          ref: mirror_matrix_index_fn
+          shift: [-2.54, 8.5]
+        params:
+          net: SERIAL_DATA
+          label: D+
+          label_y: 1.6
+      usbc_dm:
+        what: thruhole
+        where:
+          ref: mirror_matrix_index_fn
+          shift: [-5.08, 8.5]
+        params:
+          net: SERIAL_DATA
+          label: D-
+          label_y: 1.6
+      usbc_vcc:
+        what: thruhole
+        where:
+          ref: mirror_matrix_index_fn
+          shift: [-7.62, 8.5]
+        params:
+          net: RAW
+          label: V
+          label_y: 1.6
 
       # Under bso9000_right — 8-Pin SPI IPS Display Header (shifted 0.70 mm outward)
       lcd_gnd:
