@@ -461,11 +461,31 @@ outlines:
     - name: led_cutouts_right
       operation: subtract
 
-  # Standard 14 mm x 14 mm MX switch cutouts
+  # Standard 14 mm x 14 mm MX switch cutouts (with dogbones)
   switch_cutouts_left:
     - what: rectangle
       where: /^matrix_/
       size: [14.0, 14.0]
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-7.00, -6.55]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [7.00, -6.55]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-7.00, 6.55]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [7.00, 6.55]
+      radius: 0.45
 
   # Reversible 1.14" ST7789 IPS viewing window (17.6 x 31.1 mm glass + 0.7/0.8 mm JLCPCB tolerance)
   screen_cutout_left:
@@ -1574,6 +1594,10 @@ pcbs:
     outlines:
       main:
         outline: plate_top
+    footprints:
+      switch_ring:
+        what: switch_border
+        where: /^matrix_/
 
   # ==========================================
   # BOTTOM PLATE (bso9000_plate_bottom.kicad_pcb)
