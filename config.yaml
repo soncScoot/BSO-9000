@@ -9,7 +9,7 @@ points:
   zones:
     matrix:
       anchor:
-        shift: [100, -100]
+        shift: [45, -165]
       key:
         padding: 19.05
         spread: 19.05
@@ -560,6 +560,21 @@ outlines:
         ref: matrix_inner1_bottom
         shift: [15.35, -13.60]
 
+  # 4.5 x 4.5 mm clearance & access cutouts for downward-facing RP2040 RESET and BOOT buttons
+  mcu_button_holes_left:
+    - what: rectangle
+      size: [4.5, 4.5]
+      fillet: 0.6
+      where:
+        ref: matrix_middle_fn
+        shift: [-4.42, 1.11] # RESET button
+    - what: rectangle
+      size: [4.5, 4.5]
+      fillet: 0.6
+      where:
+        ref: matrix_middle_fn
+        shift: [4.42, 1.11]  # BOOT button
+
   # Direct-offset helper shapes (flush top USB-C edge on plates & middle_layer)
   _plate_outer_raw:
     - what: polygon
@@ -781,7 +796,7 @@ outlines:
         shift: [18.85, -8.5]
       size: [24.4, 34.7]
 
-  # Left FR4 Plates & 3D-Printed Middle Frame (202.30 mm x 136.15 mm — under 8" x 8")
+  # Left FR4 Plates & 13.0 mm 3D-Printed Middle Frame (202.30 mm x 136.15 mm — under 8" x 8")
   plate_top:
     - name: _plate_outer_raw
       fillet: 0.85
@@ -797,6 +812,8 @@ outlines:
       fillet: 0.85
     - name: standoff_holes_left
       operation: subtract
+    - name: mcu_button_holes_left
+      operation: subtract
 
   middle_layer:
     - name: _middle_outer_raw
@@ -807,7 +824,7 @@ outlines:
     - name: middle_standoff_holes_left
       operation: subtract
 
-  # Right FR4 Plates & 3D-Printed Middle Frame (identical when flipped)
+  # Right FR4 Plates & 13.0 mm 3D-Printed Middle Frame (identical when flipped)
   # Right Top/Bottom Plate can be printed identically
   # Right Middle Layer will be mirrored in FreeCAD
 
@@ -832,12 +849,13 @@ pcbs:
 
       mx_millmax_under_mcu:
         what: ceoloide/switch_mx
-        where: /^matrix_middle_(fn|num)$/
+        where: /^matrix_middle_(fn|num)$/ # use /^mirror_matrix_middle_(fn|num)$/ on right
         params:
           from: "{{column_net}}"
           to: "{{colrow}}"
           reversible: false
           hotswap: false
+          solder: true
 
       diode:
         what: ceoloide/diode_tht_sod123
@@ -930,12 +948,12 @@ pcbs:
           label: DI
           label_y: -1.6
 
-      # 6-Pin Magnetic Pogo Connector (Plated Through-Holes for right-angle tails)
+      # 6-Pin Magnetic Pogo Connector (Left Half — flush at x = 18.20 mm outer wall)
       pogo_gnd:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, 8.65]
+          shift: [12.55, 8.65]
         params:
           net: GND
           label: GND
@@ -946,7 +964,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, 6.11]
+          shift: [12.55, 6.11]
         params:
           net: VCC
           label: VCC
@@ -957,7 +975,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, 3.57]
+          shift: [12.55, 3.57]
         params:
           net: SDA
           label: SDA
@@ -968,7 +986,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, 1.03]
+          shift: [12.55, 1.03]
         params:
           net: SCL
           label: SCL
@@ -979,7 +997,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, -1.51]
+          shift: [12.55, -1.51]
         params:
           net: TP_INT
           label: INT
@@ -990,7 +1008,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_inner1_bottom
-          shift: [14.30, -4.05]
+          shift: [12.55, -4.05]
         params:
           net: TP_RST
           label: RST
@@ -1005,8 +1023,8 @@ pcbs:
           shift: [0, -2.7]
           rotate: 0
         params:
-          orientation: up
-          # Component-view Left column (top to bottom — 12 pins)
+          orientation: down
+          # Component-view Left column (top to bottom — 12 pins, mirrored onto +7.62 mm when orientation: down)
           GP10: col1
           GP0: RGB_DI
           GP1: SERIAL_DATA
@@ -1019,7 +1037,7 @@ pcbs:
           GP6: row1
           GP7: row2
           GP8: row3
-          # Component-view Right column (top to bottom — 12 pins)
+          # Component-view Right column (top to bottom — 12 pins, mirrored onto -7.62 mm when orientation: down)
           GP11: GP11
           RAW: RAW
           GND3: GND
@@ -1033,73 +1051,69 @@ pcbs:
           GP20: col3
           GP23: col2
 
-      # 7 Plated Through-Holes for Row 4, Bottom-Edge SPI Pins (GP12–GP16), and Row 5
-      mcu_row4_pad:
+      # 7 Plated Through-Holes for Bottom-Edge RP2040 Pins (16, 15, 14, 13, 12, 25, 9 — orientation: down)
+      mcu_lcd_res_pad:
         what: thruhole
         where:
-          ref: matrix_middle_fn
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
           shift: [-7.62, -28.5]
         params:
-          net: row4
-          label: R4
-          label_y: 2.9
-
-      mcu_lcd_cs_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [-5.08, -28.5]
-        params:
-          net: LCD_CS
-          label: CS
-
-      mcu_lcd_dc_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [-2.54, -28.5]
-        params:
-          net: LCD_DC
-          label: DC
-          label_y: 2.9
-
-      mcu_lcd_sck_pad:
-        what: thruhole
-        where:
-          ref: matrix_middle_fn
-          shift: [0, -28.5]
-        params:
-          net: LCD_SCK
-          label: SCK
+          net: LCD_RES
+          label: "16"
 
       mcu_lcd_mosi_pad:
         what: thruhole
         where:
-          ref: matrix_middle_fn
-          shift: [2.54, -28.5]
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [-5.08, -28.5]
         params:
           net: LCD_MOSI
-          label: MOSI
-          label_y: 2.9
+          label: "15"
 
-      mcu_lcd_res_pad:
+      mcu_lcd_sck_pad:
         what: thruhole
         where:
-          ref: matrix_middle_fn
-          shift: [5.08, -28.5]
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [-2.54, -28.5]
         params:
-          net: LCD_RES
-          label: RES
+          net: LCD_SCK
+          label: "14"
+
+      mcu_lcd_dc_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [0, -28.5]
+        params:
+          net: LCD_DC
+          label: "13"
+
+      mcu_lcd_cs_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [2.54, -28.5]
+        params:
+          net: LCD_CS
+          label: "12"
 
       mcu_row5_pad:
         what: thruhole
         where:
-          ref: matrix_middle_fn
-          shift: [7.62, -28.5]
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [5.08, -28.5]
         params:
           net: row5
-          label: R5
-          label_y: 2.9
+          label: "25"
+
+      mcu_row4_pad:
+        what: thruhole
+        where:
+          ref: matrix_middle_fn # use mirror_matrix_middle_fn on right
+          shift: [7.62, -28.5]
+        params:
+          net: row4
+          label: "9"
 
       # Bottom-mounted USB-C Breakout Header (V, D-, D+, G left-to-right in top view)
       usbc_vcc:
@@ -1255,6 +1269,7 @@ pcbs:
           to: "{{colrow}}"
           reversible: false
           hotswap: false
+          solder: true
 
       diode:
         what: ceoloide/diode_tht_sod123
@@ -1337,12 +1352,12 @@ pcbs:
           label: DI
           label_y: -1.6
 
-      # 6-Pin Magnetic Pogo Connector (Right Half — Plated Through-Holes for right-angle tails)
+      # 6-Pin Magnetic Pogo Connector (Right Half — flush at x = 18.20 mm outer wall)
       pogo_gnd:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, 8.65]
+          shift: [12.55, 8.65]
         params:
           net: GND
           label: GND
@@ -1353,7 +1368,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, 6.11]
+          shift: [12.55, 6.11]
         params:
           net: VCC
           label: VCC
@@ -1364,7 +1379,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, 3.57]
+          shift: [12.55, 3.57]
         params:
           net: SDA
           label: SDA
@@ -1375,7 +1390,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, 1.03]
+          shift: [12.55, 1.03]
         params:
           net: SCL
           label: SCL
@@ -1386,7 +1401,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, -1.51]
+          shift: [12.55, -1.51]
         params:
           net: TP_INT
           label: INT
@@ -1397,7 +1412,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_inner1_bottom
-          shift: [14.30, -4.05]
+          shift: [12.55, -4.05]
         params:
           net: TP_RST
           label: RST
@@ -1412,8 +1427,8 @@ pcbs:
           shift: [0, -2.7]
           rotate: 0
         params:
-          orientation: up
-          # Component-view Left column (top to bottom — 12 pins)
+          orientation: down
+          # Component-view Left column (top to bottom — 12 pins, mirrored onto +7.62 mm when orientation: down)
           GP10: col1
           GP0: RGB_DI
           GP1: SERIAL_DATA
@@ -1426,7 +1441,7 @@ pcbs:
           GP6: row1
           GP7: row2
           GP8: row3
-          # Component-view Right column (top to bottom — 12 pins)
+          # Component-view Right column (top to bottom — 12 pins, mirrored onto -7.62 mm when orientation: down)
           GP11: GP11
           RAW: RAW
           GND3: GND
@@ -1440,73 +1455,69 @@ pcbs:
           GP20: col3
           GP23: col2
 
-      # 7 Plated Through-Holes for Row 4, Bottom-Edge SPI Pins (GP12–GP16), and Row 5
-      mcu_row4_pad:
+      # 7 Plated Through-Holes for Bottom-Edge RP2040 Pins (16, 15, 14, 13, 12, 25, 9 — orientation: down)
+      mcu_lcd_res_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
           shift: [-7.62, -28.5]
         params:
-          net: row4
-          label: R4
-          label_y: 2.9
-
-      mcu_lcd_cs_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [-5.08, -28.5]
-        params:
-          net: LCD_CS
-          label: CS
-
-      mcu_lcd_dc_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [-2.54, -28.5]
-        params:
-          net: LCD_DC
-          label: DC
-          label_y: 2.9
-
-      mcu_lcd_sck_pad:
-        what: thruhole
-        where:
-          ref: mirror_matrix_middle_fn
-          shift: [0, -28.5]
-        params:
-          net: LCD_SCK
-          label: SCK
+          net: LCD_RES
+          label: "16"
 
       mcu_lcd_mosi_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [2.54, -28.5]
+          shift: [-5.08, -28.5]
         params:
           net: LCD_MOSI
-          label: MOSI
-          label_y: 2.9
+          label: "15"
 
-      mcu_lcd_res_pad:
+      mcu_lcd_sck_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [5.08, -28.5]
+          shift: [-2.54, -28.5]
         params:
-          net: LCD_RES
-          label: RES
+          net: LCD_SCK
+          label: "14"
+
+      mcu_lcd_dc_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [0, -28.5]
+        params:
+          net: LCD_DC
+          label: "13"
+
+      mcu_lcd_cs_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [2.54, -28.5]
+        params:
+          net: LCD_CS
+          label: "12"
 
       mcu_row5_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [7.62, -28.5]
+          shift: [5.08, -28.5]
         params:
           net: row5
-          label: R5
-          label_y: 2.9
+          label: "25"
+
+      mcu_row4_pad:
+        what: thruhole
+        where:
+          ref: mirror_matrix_middle_fn
+          shift: [7.62, -28.5]
+        params:
+          net: row4
+          label: "9"
 
       # Bottom-mounted USB-C Breakout Header (V, D-, D+, G left-to-right in top view)
       usbc_vcc:
