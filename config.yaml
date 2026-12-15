@@ -220,6 +220,61 @@ points:
         fn:
 
 outlines:
+  # Single merged shine-through cutout + corner dogbones (0.212 mm clear of ceoloide pads)
+  led_cutouts_left:
+    - what: rectangle
+      where: /^matrix_/
+      adjust:
+        shift: [0, -5.08]
+      size: [3.20, 2.80]
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-1.35, -3.88]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [1.35, -3.88]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [-1.35, -6.28]
+      radius: 0.45
+    - what: circle
+      where: /^matrix_/
+      adjust:
+        shift: [1.35, -6.28]
+      radius: 0.45
+
+  led_cutouts_right:
+    - what: rectangle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [0, -5.08]
+      size: [3.20, 2.80]
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [-1.35, -3.88]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [1.35, -3.88]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [-1.35, -6.28]
+      radius: 0.45
+    - what: circle
+      where: /^mirror_matrix_/
+      adjust:
+        shift: [1.35, -6.28]
+      radius: 0.45
+
   # Raw polygons (referenced below with fillet: 0.85 so BOTH concave and convex corners round)
   _base_left_raw:
     - what: polygon
@@ -352,62 +407,6 @@ outlines:
     - name: _base_right_raw
       fillet: 0.85
 
-  # Shine-through cutouts with vertical dogbones (0.23 mm clear of B.Cu pads)
-  led_cutouts_left:
-    - what: rectangle
-      where: /^matrix_/
-      adjust:
-        shift: [0, -5.08]
-      size: [3.2, 2.9]
-    - what: circle
-      where: /^matrix_/
-      adjust:
-        shift: [-1.22, -3.85]
-      radius: 0.45
-    - what: circle
-      where: /^matrix_/
-      adjust:
-        shift: [1.22, -3.85]
-      radius: 0.45
-    - what: circle
-      where: /^matrix_/
-      adjust:
-        shift: [-1.22, -6.31]
-      radius: 0.45
-    - what: circle
-      where: /^matrix_/
-      adjust:
-        shift: [1.22, -6.31]
-      radius: 0.45
-
-  led_cutouts_right:
-    - what: rectangle
-      where: /^mirror_matrix_/
-      adjust:
-        shift: [0, -5.08]
-      size: [3.2, 2.9]
-    - what: circle
-      where: /^mirror_matrix_/
-      adjust:
-        shift: [-1.22, -3.85]
-      radius: 0.45
-    - what: circle
-      where: /^mirror_matrix_/
-      adjust:
-        shift: [1.22, -3.85]
-      radius: 0.45
-    - what: circle
-      where: /^mirror_matrix_/
-      adjust:
-        shift: [-1.22, -6.31]
-      radius: 0.45
-    - what: circle
-      where: /^mirror_matrix_/
-      adjust:
-        shift: [1.22, -6.31]
-      radius: 0.45
-
-  # Left PCB outline (MCU/USB tab + 23.0 mm display tab + trimmed 5.7 mm pogo tab + LED cutouts)
   board_left:
     - name: base_left
     - what: rectangle
@@ -434,7 +433,6 @@ outlines:
     - name: led_cutouts_left
       operation: subtract
 
-  # Right PCB outline (mirrored MCU/USB tab + 23.0 mm display tab + trimmed 5.7 mm pogo tab + LED cutouts)
   board_right:
     - name: base_right
     - what: rectangle
@@ -461,7 +459,7 @@ outlines:
     - name: led_cutouts_right
       operation: subtract
 
-  # Standard 14 mm x 14 mm MX switch cutouts (with dogbones)
+  # Standard 14 mm x 14 mm MX switch cutouts (with 1.0 mm diameter dogbones for JLCPCB router)
   switch_cutouts_left:
     - what: rectangle
       where: /^matrix_/
@@ -470,22 +468,22 @@ outlines:
       where: /^matrix_/
       adjust:
         shift: [-7.00, -6.55]
-      radius: 0.45
+      radius: 0.50
     - what: circle
       where: /^matrix_/
       adjust:
         shift: [7.00, -6.55]
-      radius: 0.45
+      radius: 0.50
     - what: circle
       where: /^matrix_/
       adjust:
         shift: [-7.00, 6.55]
-      radius: 0.45
+      radius: 0.50
     - what: circle
       where: /^matrix_/
       adjust:
         shift: [7.00, 6.55]
-      radius: 0.45
+      radius: 0.50
 
   # Reversible 1.14" ST7789 IPS viewing window (extended +1.15 mm right to +31.00 mm)
   screen_cutout_left:
@@ -824,27 +822,25 @@ pcbs:
         outline: board_left
     footprints:
       mx_hotswap:
-        what: mx
+        what: ceoloide/switch_mx
         where: /^matrix_(?!middle_(fn|num)$)/
         params:
           from: "{{column_net}}"
           to: "{{colrow}}"
-          reverse: false
+          reversible: false
           hotswap: true
-          keycaps: true
 
       mx_millmax_under_mcu:
-        what: mx
+        what: ceoloide/switch_mx
         where: /^matrix_middle_(fn|num)$/
         params:
           from: "{{column_net}}"
           to: "{{colrow}}"
-          reverse: false
+          reversible: false
           hotswap: false
-          keycaps: true
 
       diode:
-        what: diode
+        what: ceoloide/diode_tht_sod123
         where: /^matrix_(?!middle_(fn|num)$|inner1_(fn|num)$)/
         params:
           from: "{{colrow}}"
@@ -854,7 +850,7 @@ pcbs:
           rotate: 90
 
       diode_inner1:
-        what: diode
+        what: ceoloide/diode_tht_sod123
         where: /^matrix_inner1_(fn|num)$/
         params:
           from: "{{colrow}}"
@@ -864,7 +860,7 @@ pcbs:
           rotate: 0
 
       diode_under_mcu:
-        what: diode
+        what: ceoloide/diode_tht_sod123
         where: /^matrix_middle_(fn|num)$/
         params:
           from: "{{colrow}}"
@@ -872,54 +868,18 @@ pcbs:
         adjust:
           shift: [0, 8.8]
 
-      # Rear-mounted SK6812 MINI-E SMD pads on B.Cu flanking the 3.2 x 2.9 mm dogbone cutout
-      led_vcc:
-        what: pad
+      # Reverse-mounted SK6812 MINI-E (6028) LEDs with native dogbone cutout & polarity silkscreen
+      led:
+        what: ceoloide/led_sk6812mini-e
         where: /^matrix_/
         params:
-          net: RAW
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
+          P1: RAW
+          P2: "{{dout}}"
+          P3: GND
+          P4: "{{din}}"
+          reversible: false
         adjust:
-          shift: [-2.65, -4.23]
-
-      led_dout:
-        what: pad
-        where: /^matrix_/
-        params:
-          net: "{{dout}}"
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [-2.65, -5.93]
-
-      led_gnd:
-        what: pad
-        where: /^matrix_/
-        params:
-          net: GND
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [2.65, -4.23]
-
-      led_din:
-        what: pad
-        where: /^matrix_/
-        params:
-          net: "{{din}}"
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [2.65, -5.93]
+          shift: [0, -5.08]
 
       rgb_start_left:
         what: pad
@@ -949,6 +909,8 @@ pcbs:
           shift: [-2.54, -9.5]
         params:
           net: RAW
+          label: RAW
+          label_y: -1.6
       underglow_gnd:
         what: thruhole
         where:
@@ -956,6 +918,8 @@ pcbs:
           shift: [0, -9.5]
         params:
           net: GND
+          label: GND
+          label_y: -1.6
       underglow_data:
         what: thruhole
         where:
@@ -963,6 +927,8 @@ pcbs:
           shift: [2.54, -9.5]
         params:
           net: RGB_UNDERGLOW
+          label: DI
+          label_y: -1.6
 
       # 6-Pin Magnetic Pogo Connector (Plated Through-Holes for right-angle tails)
       pogo_gnd:
@@ -1140,7 +1106,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [-7.62, 8.55]
+          shift: [-7.62, 9.50]
         params:
           net: RAW
           label: V
@@ -1149,7 +1115,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [-5.08, 8.55]
+          shift: [-5.08, 9.50]
         params:
           net: SERIAL_DATA
           label: D-
@@ -1158,7 +1124,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [-2.54, 8.55]
+          shift: [-2.54, 9.50]
         params:
           net: SERIAL_DATA
           label: D+
@@ -1167,7 +1133,7 @@ pcbs:
         what: thruhole
         where:
           ref: matrix_index_fn
-          shift: [0.0, 8.55]
+          shift: [0.0, 9.50]
         params:
           net: GND
           label: G
@@ -1181,6 +1147,10 @@ pcbs:
           shift: [9.30, 0.39]
         params:
           net: VCC
+          label: BLK
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_cs:
         what: thruhole
         where:
@@ -1188,6 +1158,10 @@ pcbs:
           shift: [9.30, -2.15]
         params:
           net: LCD_CS
+          label: CS
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_dc:
         what: thruhole
         where:
@@ -1195,6 +1169,10 @@ pcbs:
           shift: [9.30, -4.69]
         params:
           net: LCD_DC
+          label: DC
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_res:
         what: thruhole
         where:
@@ -1202,6 +1180,10 @@ pcbs:
           shift: [9.30, -7.23]
         params:
           net: LCD_RES
+          label: RES
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_sda:
         what: thruhole
         where:
@@ -1209,6 +1191,10 @@ pcbs:
           shift: [9.30, -9.77]
         params:
           net: LCD_MOSI
+          label: SDA
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_scl:
         what: thruhole
         where:
@@ -1216,6 +1202,10 @@ pcbs:
           shift: [9.30, -12.31]
         params:
           net: LCD_SCK
+          label: SCL
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_vcc:
         what: thruhole
         where:
@@ -1223,6 +1213,10 @@ pcbs:
           shift: [9.30, -14.85]
         params:
           net: VCC
+          label: VCC
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_gnd:
         what: thruhole
         where:
@@ -1230,6 +1224,10 @@ pcbs:
           shift: [9.30, -17.39]
         params:
           net: GND
+          label: GND
+          label_x: 1.4
+          label_y: 0
+          label_align: left
 
   # ==========================================
   # RIGHT HALF PCB (bso9000_right.kicad_pcb)
@@ -1241,27 +1239,25 @@ pcbs:
         outline: board_right
     footprints:
       mx_hotswap:
-        what: mx
+        what: ceoloide/switch_mx
         where: /^mirror_matrix_(?!middle_(fn|num)$)/
         params:
           from: "{{column_net}}"
           to: "{{colrow}}"
-          reverse: false
+          reversible: false
           hotswap: true
-          keycaps: true
 
       mx_millmax_under_mcu:
-        what: mx
+        what: ceoloide/switch_mx
         where: /^mirror_matrix_middle_(fn|num)$/
         params:
           from: "{{column_net}}"
           to: "{{colrow}}"
-          reverse: false
+          reversible: false
           hotswap: false
-          keycaps: true
 
       diode:
-        what: diode
+        what: ceoloide/diode_tht_sod123
         where: /^mirror_matrix_(?!middle_(fn|num)$)/
         params:
           from: "{{colrow}}"
@@ -1271,7 +1267,7 @@ pcbs:
           rotate: 90
 
       diode_under_mcu:
-        what: diode
+        what: ceoloide/diode_tht_sod123
         where: /^mirror_matrix_middle_(fn|num)$/
         params:
           from: "{{colrow}}"
@@ -1279,54 +1275,18 @@ pcbs:
         adjust:
           shift: [0, 8.8]
 
-      # Rear-mounted SK6812 MINI-E SMD pads on B.Cu flanking the 3.2 x 2.9 mm dogbone cutout
-      led_vcc:
-        what: pad
+      # Reverse-mounted SK6812 MINI-E (6028) LEDs with native dogbone cutout & polarity silkscreen
+      led:
+        what: ceoloide/led_sk6812mini-e
         where: /^mirror_matrix_/
         params:
-          net: RAW
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
+          P1: RAW
+          P2: "{{dout}}"
+          P3: GND
+          P4: "{{din}}"
+          reversible: false
         adjust:
-          shift: [-2.65, -4.23]
-
-      led_dout:
-        what: pad
-        where: /^mirror_matrix_/
-        params:
-          net: "{{dout}}"
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [-2.65, -5.93]
-
-      led_gnd:
-        what: pad
-        where: /^mirror_matrix_/
-        params:
-          net: GND
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [2.65, -4.23]
-
-      led_din:
-        what: pad
-        where: /^mirror_matrix_/
-        params:
-          net: "{{din}}"
-          front: false
-          back: true
-          width: 1.5
-          height: 1.0
-        adjust:
-          shift: [2.65, -5.93]
+          shift: [0, -5.08]
 
       rgb_start_right:
         what: pad
@@ -1356,6 +1316,8 @@ pcbs:
           shift: [-2.54, -9.5]
         params:
           net: RAW
+          label: RAW
+          label_y: -1.6
       underglow_gnd:
         what: thruhole
         where:
@@ -1363,6 +1325,8 @@ pcbs:
           shift: [0, -9.5]
         params:
           net: GND
+          label: GND
+          label_y: -1.6
       underglow_data:
         what: thruhole
         where:
@@ -1370,6 +1334,8 @@ pcbs:
           shift: [2.54, -9.5]
         params:
           net: RGB_UNDERGLOW
+          label: DI
+          label_y: -1.6
 
       # 6-Pin Magnetic Pogo Connector (Right Half — Plated Through-Holes for right-angle tails)
       pogo_gnd:
@@ -1588,6 +1554,10 @@ pcbs:
           shift: [10.00, 0.39]
         params:
           net: GND
+          label: GND
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_vcc:
         what: thruhole
         where:
@@ -1595,6 +1565,10 @@ pcbs:
           shift: [10.00, -2.15]
         params:
           net: VCC
+          label: VCC
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_scl:
         what: thruhole
         where:
@@ -1602,6 +1576,10 @@ pcbs:
           shift: [10.00, -4.69]
         params:
           net: LCD_SCK
+          label: SCL
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_sda:
         what: thruhole
         where:
@@ -1609,6 +1587,10 @@ pcbs:
           shift: [10.00, -7.23]
         params:
           net: LCD_MOSI
+          label: SDA
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_res:
         what: thruhole
         where:
@@ -1616,6 +1598,10 @@ pcbs:
           shift: [10.00, -9.77]
         params:
           net: LCD_RES
+          label: RES
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_dc:
         what: thruhole
         where:
@@ -1623,6 +1609,10 @@ pcbs:
           shift: [10.00, -12.31]
         params:
           net: LCD_DC
+          label: DC
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_cs:
         what: thruhole
         where:
@@ -1630,6 +1620,10 @@ pcbs:
           shift: [10.00, -14.85]
         params:
           net: LCD_CS
+          label: CS
+          label_x: 1.4
+          label_y: 0
+          label_align: left
       lcd_blk:
         what: thruhole
         where:
@@ -1637,6 +1631,10 @@ pcbs:
           shift: [10.00, -17.39]
         params:
           net: VCC
+          label: BLK
+          label_x: 1.4
+          label_y: 0
+          label_align: left
 
   # ==========================================
   # TOP PLATE (bso9000_plate_top.kicad_pcb)
