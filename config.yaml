@@ -1455,12 +1455,12 @@ pcbs:
           GP20: col3
           GP23: col2
 
-      # 7 Plated Through-Holes for Bottom-Edge RP2040 Pins (16, 15, 14, 13, 12, 25, 9 — orientation: down)
+      # 7 Plated Through-Holes for Bottom-Edge RP2040 Pins (Right Half — un-mirrored L-to-R: 16, 15, 14, 13, 12, 25, 9)
       mcu_lcd_res_pad:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [-7.62, -28.5]
+          shift: [7.62, -28.5]
         params:
           net: LCD_RES
           label: "16"
@@ -1469,7 +1469,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [-5.08, -28.5]
+          shift: [5.08, -28.5]
         params:
           net: LCD_MOSI
           label: "15"
@@ -1478,7 +1478,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [-2.54, -28.5]
+          shift: [2.54, -28.5]
         params:
           net: LCD_SCK
           label: "14"
@@ -1496,7 +1496,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [2.54, -28.5]
+          shift: [-2.54, -28.5]
         params:
           net: LCD_CS
           label: "12"
@@ -1505,7 +1505,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [5.08, -28.5]
+          shift: [-5.08, -28.5]
         params:
           net: row5
           label: "25"
@@ -1514,7 +1514,7 @@ pcbs:
         what: thruhole
         where:
           ref: mirror_matrix_middle_fn
-          shift: [7.62, -28.5]
+          shift: [-7.62, -28.5]
         params:
           net: row4
           label: "9"
