@@ -9,7 +9,7 @@ I love my BFO-9000 but wish it had more stuff. This is an independent custom spl
 - IPS display for each half
 - Detachable trackpad on each half
 
-## Key Components
+## Components
 - (2x) [Shutao Pro Micro RP2040 Development Board](https://www.amazon.com/dp/B0GXD5MT97)
 - (2x) [USB-C 3.1 Female Breakout Board (4-Pin, 2.54 mm)](https://www.amazon.com/dp/B0D9SQXTY4)
 - (2x) [1.14-Inch IPS LCD Display Module (3.3V, 8-Pin)](https://www.amazon.com/dp/B0G3TNR2WZ)
