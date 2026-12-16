@@ -3,7 +3,7 @@ BIG STAGGERED ORTHO
 
 I love my BFO-9000 but wish it had more stuff. This is an independent custom split keyboard project (not affiliated with Keebio).
 
-## Planned Additions Over the BFO
+## Changes/Additions compared to the BFO
 - Column stagger
 - Per-key RGB
 - IPS display for each half
