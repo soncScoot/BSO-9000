@@ -15,7 +15,7 @@ $fn = 64;
 // Ergonomic, Alignment & Stackup Parameters
 // =========================================================================
 plate_bottom_t   = 1.60;                     // FR4 bottom plate thickness
-pogo_z           = plate_bottom_t + 4.10;    // 5.70 mm from bottom of pod
+pogo_z           = plate_bottom_t + 3.90;    // 5.50 mm from bottom of pod (matches Z_mid = 3.90 mm)
 align_key_z      = plate_bottom_t + 9.15;    // 10.75 mm from bottom of pod
 
 pod_peak_z       = 28.0;  // ~0.7-1.7 mm below Cherry R4 keycap top (30.0 mm w/ 2 mm SKUF feet)
@@ -54,7 +54,7 @@ rail_depth_z     = 2.00;  // Protrudes 2.00 mm below lid split plane
 rail_y_inner     = 23.00; // 1.10 mm clear of ±21.90 mm TPS43 pocket
 rail_y_top       = 24.70; // Neck width = 1.70 mm
 rail_y_bot       = 25.40; // Tip width = 2.40 mm (~19 deg flare, prints support-free)
-rail_clr         = 0.2;  // Sliding clearance per side for JLC3DP SLA (±0.20 mm rated tolerance)
+rail_clr         = 0.2;   // Sliding clearance per side for JLC3DP SLA (±0.20 mm rated tolerance)
 detent_s         = 7.00;  // Snap-detent position along slope (unused when use_snap_detents = false)
 
 // =========================================================================
@@ -217,7 +217,7 @@ module trackpad_tray() {
                 }
             }
 
-            // 4. 6-Pin Pogo Through-Slot at Z_pod = 5.70 mm
+            // 4. 6-Pin Pogo Through-Slot at Z_pod = 5.50 mm
             translate([0, pogo_y_offset, pogo_z])
                 stadium_yz(len_y = 22.90, height_z = 4.15, depth_x = 6.0);
 

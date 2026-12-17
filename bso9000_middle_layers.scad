@@ -1,7 +1,7 @@
 // BSO-9000 12.0 mm Middle Layer (Left & Mirrored Right Halves)
 // Set render_half = "left" or "right" before exporting STL (F6 -> F7)
-render_half  = "right"; // "left" | "right"
-layer_height = 12.0;   // Matches 12 mm standoffs directly
+render_half  = "left"; // "left" | "right"
+layer_height = 12.0;    // Matches 12 mm standoffs directly
 
 $fn = 64;
 
@@ -18,12 +18,15 @@ inner1_bottom_x   = 45 + (8 * 19.05);          // 197.40 mm
 inner1_bottom_y   = -165 + 4.0;                // -161.00 mm
 
 // Pogo connector center & wall X (flush at x = inner1_bottom_x + 18.20)
+// Vertical stackup (slight foam compression = 1.50 mm):
+//   B.Cu = 12.00 - (4.60 + 1.50) = 5.90 mm -> pogo center = 5.90 - 2.00 = 3.90 mm
 pogo_center_y     = inner1_bottom_y + 2.30;    // -158.70 mm
 pogo_wall_x       = inner1_bottom_x + 18.20;   // 215.60 mm
+pogo_z_mid        = 3.90;                      // Housing spans Z = 1.90 to 5.90 mm
 
 // Top USB-C wall Y (from _middle_outer_raw: matrix_middle_fn + 16.20)
 usbc_wall_y       = middle_fn_y + 16.20;       // -44.55 mm
-top_bay_center_x  = 162.50;                    // Centered across MCU + Split USB-C
+top_bay_center_x  = 160.80; // Centered on PCB top tab (matrix_middle_fn + 1.50)
 
 // Helper: Top-down X-Y pocket with rounded back corners (for upper PCB tab pocket)
 module pocket_xy(x_in, x_out, len_y, size_z, corner_r = 1.5) {
@@ -88,40 +91,40 @@ module left_middle_layer() {
         linear_extrude(height = layer_height, convexity = 10)
             import("outputs/outlines/middle_layer.dxf");
 
-        // 2a. Upper PCB Tab Relief Pocket (Z = 5.20 to 12.05 mm, 19.20 mm Y span)
-        //     Overlaps into the lower channel (Z = 6.30 mm) so zero coplanar Z-fighting occurs
-        translate([0, pogo_center_y, 8.625])
+        // 2a. Upper PCB Tab Relief Pocket (Z = 5.00 to 12.05 mm, 19.20 mm Y span)
+        //     Overlaps into the lower channel (Z = 6.10 mm) so zero coplanar Z-fighting occurs
+        translate([0, pogo_center_y, 8.525])
             pocket_xy(
                 x_in     = inner1_bottom_x + 12.00,
                 x_out    = inner1_bottom_x + 16.35,
                 len_y    = 19.20,
-                size_z   = 6.85,
+                size_z   = 7.05,
                 corner_r = 1.5
             );
 
-        // 2b. Lower Open-Back Pogo Ear Channel (Z = 1.98 to 6.30 mm, 25.00 mm Y span)
+        // 2b. Lower Open-Back Pogo Ear Channel (Z = 1.75 to 6.10 mm, 25.00 mm Y span)
         //     Flat back/top/bottom walls with only the 4 facing Y-Z corners curved (r = 1.5 mm)
         translate([0, pogo_center_y, 0])
             rounded_rect_yz(
                 x_in     = inner1_bottom_x + 12.00,
                 x_out    = inner1_bottom_x + 16.35,
                 len_y    = 25.00,
-                z_bottom = 1.98,
-                z_top    = 6.30,
+                z_bottom = 1.75,
+                z_top    = 6.10,
                 corner_r = 1.5
             );
 
-        // 3. 6-Pin Pogo Through-Slot in the 1.85 mm Front Wall at Z = 4.10 mm
-        translate([pogo_wall_x - 3.0, pogo_center_y, 4.10])
+        // 3. 6-Pin Pogo Through-Slot in the 1.85 mm Front Wall at Z = 3.90 mm
+        translate([pogo_wall_x - 3.0, pogo_center_y, pogo_z_mid])
             stadium_yz(len_y = 22.90, height_z = 4.15, depth_x = 8.0);
 
         // 4. Shallow Blind Alignment Key Socket (0.95 mm deep, leaves 0.90 mm solid back wall)
-translate([pogo_wall_x - 0.45, pogo_center_y, 9.15])
-    stadium_yz(len_y = 8.0, height_z = 2.0, depth_x = 1.00);
+        translate([pogo_wall_x - 0.45, pogo_center_y, 9.15])
+            stadium_yz(len_y = 8.0, height_z = 2.0, depth_x = 1.00);
 
-        // 5. Centered Open-Bottom Portal for RP2040 USB-C + Split USB-C Breakout Board
+        // 5. Centered Open-Bottom Portal for PCB Top Tab + RP2040 USB-C + Split USB-C Breakout
         translate([top_bay_center_x, usbc_wall_y - 3.0, 0])
-            open_bottom_arch(width_x = 38.0, height_z = layer_height - 2.0, depth_y = 10.0, corner_r = 2.0);
+            open_bottom_arch(width_x = 42.4, height_z = layer_height - 2.0, depth_y = 10.0, corner_r = 2.0);
     }
 }
 
