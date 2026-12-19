@@ -5,7 +5,7 @@
 //
 // Set render_half and render_part before exporting STL (F6 -> F7):
 render_half        = "left";     // "left" (attaches to left half) | "right" (attaches to right half)
-render_part        = "assembly"; // "assembly" (preview both) | "tray" (bottom wedge) | "lid" (top bezel)
+render_part        = "tray"; // "assembly" (preview both) | "tray" (bottom wedge) | "lid" (top bezel)
 align_bottom_flush = true;       // true = pod bottom flush w/ keyboard bottom; false = centered on bottom key
 use_snap_detents   = false;      // false = smooth friction-fit rails (recommended for rigid SLA resin)
 
@@ -35,6 +35,9 @@ lid_thickness    = 2.80;  // 1.0 mm front retaining lip + 1.8 mm TPS43 recess
 wall_front_x     = 1.85;  // Matches keyboard middle-layer pogo front wall
 wall_side_y      = 5.50;  // Hollow interior cavity is 43.0 mm wide (±21.50 mm)
 floor_z          = 1.80;  // Bottom tray floor thickness
+back_wall_clr    = 2.20;  // Sloped-normal clearance notch depth in peak wall for TPS43 components + FFC
+notch_inset_y    = 7.50;  // Pull notch inward from each inner dovetail rail
+notch_corner_r   = 0.80;  // Rounded corner radius on the peak-wall clearance notch
 
 // Azoteq TPS43-201A-S dimensions (43.30 ±0.2 mm along Y, 40.30 ±0.2 mm along slope X, r ~ 3.2 mm)
 tps_len_y        = 43.80; // 43.30 + 0.50 mm clearance for PCB + SLA tolerances
@@ -184,6 +187,9 @@ module trackpad_lid() {
 // Part 2: Bottom Wedge Tray (Holds Pogo Connector, Align Peg, VHB Rib & FFC Adapter)
 // =========================================================================
 module trackpad_tray() {
+    notch_half_y = max(1.0, rail_y_inner - notch_inset_y);
+    notch_span_y = max(0.01, (notch_half_y - notch_corner_r) * 2);
+
     union() {
         difference() {
             // 1. Base tray solid (everything below the lid split plane, 0.15 mm seam clearance)
@@ -215,6 +221,23 @@ module trackpad_tray() {
                                 sphere(r = 0.50, $fn = 24);
                     }
                 }
+            }
+
+            // 3b. Rounded Peak-Wall Clearance Notch (8 mm inward from each inner rail)
+            intersection() {
+                translate([-1.0, -pod_len_y, floor_z])
+                    cube([wall_front_x + 2.0, pod_len_y * 2, pod_peak_z]);
+                on_sloped_deck()
+                    translate([0, 0, -(lid_thickness + 0.15 + back_wall_clr)])
+                        hull() {
+                            for (sy = [-notch_span_y / 2, notch_span_y / 2]) {
+                                translate([0, sy, notch_corner_r])
+                                    rotate([0, 90, 0])
+                                        cylinder(h = 20.0, r = notch_corner_r, center = true, $fn = 36);
+                            }
+                            translate([0, 0, notch_corner_r + 6.0])
+                                cube([20.0, notch_half_y * 2, 12.0], center = true);
+                        }
             }
 
             // 4. 6-Pin Pogo Through-Slot at Z_pod = 5.50 mm
@@ -250,7 +273,7 @@ module render_selected_part() {
     }
 }
 
-if (render_half == "left") {
+if (render_half == "right") {
     render_selected_part();
 } else {
     mirror([1, 0, 0])
