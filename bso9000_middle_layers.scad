@@ -1,6 +1,6 @@
 // BSO-9000 12.0 mm Middle Layer (Left & Mirrored Right Halves)
 // Set render_half = "left" or "right" before exporting STL (F6 -> F7)
-render_half  = "left"; // "left" | "right"
+render_half  = "right"; // "left" | "right"
 layer_height = 12.0;    // Matches 12 mm standoffs directly
 
 $fn = 64;
@@ -116,7 +116,7 @@ module left_middle_layer() {
 
         // 3. 6-Pin Pogo Through-Slot in the 1.85 mm Front Wall at Z = 3.90 mm
         translate([pogo_wall_x - 3.0, pogo_center_y, pogo_z_mid])
-            stadium_yz(len_y = 22.90, height_z = 4.15, depth_x = 8.0);
+            stadium_yz(len_y = 23.00, height_z = 4.15, depth_x = 8.0);
 
         // 4. Shallow Blind Alignment Key Socket (0.95 mm deep, leaves 0.90 mm solid back wall)
         translate([pogo_wall_x - 0.45, pogo_center_y, 9.15])

@@ -4,7 +4,7 @@
 // Includes internal VHB-cushioned support rib behind TPS43 nose edge
 //
 // Set render_half and render_part before exporting STL (F6 -> F7):
-render_half        = "left";     // "left" (attaches to left half) | "right" (attaches to right half)
+render_half        = "right";     // "left" (attaches to left half) | "right" (attaches to right half)
 render_part        = "tray"; // "assembly" (preview both) | "tray" (bottom wedge) | "lid" (top bezel)
 align_bottom_flush = true;       // true = pod bottom flush w/ keyboard bottom; false = centered on bottom key
 use_snap_detents   = false;      // false = smooth friction-fit rails (recommended for rigid SLA resin)
@@ -242,7 +242,7 @@ module trackpad_tray() {
 
             // 4. 6-Pin Pogo Through-Slot at Z_pod = 5.50 mm
             translate([0, pogo_y_offset, pogo_z])
-                stadium_yz(len_y = 22.90, height_z = 4.15, depth_x = 6.0);
+                stadium_yz(len_y = 23.00, height_z = 4.15, depth_x = 6.0);
 
             // 5. Internal Pogo Retention-Ear Relief behind Front Wall (25.00 mm wide)
             translate([wall_front_x + 1.5, pogo_y_offset, pogo_z])
