@@ -4,8 +4,8 @@
 // Includes internal VHB-cushioned support rib behind TPS43 nose edge
 //
 // Set render_half and render_part before exporting STL (F6 -> F7):
-render_half        = "right";     // "left" (attaches to left half) | "right" (attaches to right half)
-render_part        = "tray"; // "assembly" (preview both) | "tray" (bottom wedge) | "lid" (top bezel)
+render_half        = "left";     // "left" (attaches to left half) | "right" (attaches to right half)
+render_part        = "lid"; // "assembly" (preview both) | "tray" (bottom wedge) | "lid" (top bezel)
 align_bottom_flush = true;       // true = pod bottom flush w/ keyboard bottom; false = centered on bottom key
 use_snap_detents   = false;      // false = smooth friction-fit rails (recommended for rigid SLA resin)
 

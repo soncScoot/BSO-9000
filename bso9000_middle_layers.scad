@@ -1,6 +1,6 @@
 // BSO-9000 12.0 mm Middle Layer (Left & Mirrored Right Halves)
 // Set render_half = "left" or "right" before exporting STL (F6 -> F7)
-render_half  = "right"; // "left" | "right"
+render_half  = "left"; // "left" | "right"
 layer_height = 12.0;    // Matches 12 mm standoffs directly
 
 $fn = 64;
