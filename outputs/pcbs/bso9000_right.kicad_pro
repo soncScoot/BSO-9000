@@ -76,12 +76,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "silk_over_copper|112060000|71550000|adfc840a-49e9-4033-8063-ca2c58851a3a|fefd4ccb-7061-4de1-8265-6d6b4253ca4a",
-          ""
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
