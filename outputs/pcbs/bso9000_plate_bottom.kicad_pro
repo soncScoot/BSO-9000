@@ -303,7 +303,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "../../Gerbers/Bottom Plate/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
