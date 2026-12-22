@@ -346,7 +346,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "/home/nathaniel/Downloads/Custom Keyboard Build/BSO-9000/Gerbers/Right PCB/",
+      "plot": "../../Gerbers/Right PCB/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
